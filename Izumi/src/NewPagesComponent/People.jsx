@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Register ScrollTrigger to detect when we scroll to this section
 gsap.registerPlugin(ScrollTrigger);
 
 const People = () => {
@@ -11,8 +10,6 @@ const People = () => {
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
-      
-      // Animate the Title (Slide in from Right)
       gsap.fromTo(titleRef.current,
         { x: 100, opacity: 0 },
         {
@@ -22,15 +19,14 @@ const People = () => {
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 60%", // Starts when top of section hits 60% of viewport
+            start: "top 60%",
             toggleActions: "play none none reverse"
           }
         }
       );
-
     }, sectionRef);
 
-    return () => ctx.revert(); // Cleanup
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -39,17 +35,17 @@ const People = () => {
       id="sponsor" 
       className="relative w-full h-screen overflow-hidden border-t border-white/10 left-0 border-1 border-black"
     >
-      {/* --- TOP RIGHT TEXT --- */}
       <div 
         ref={titleRef}
-        className="absolute top-10 left-0 md:top-25 md:left-5 z-20 text-right"
+        // Mobile: top-32, left-5
+        // Laptop (md): top-25, left-5
+        className="absolute top-32 md:top-25 left-5 z-20 text-right"
       >
-        <h2 className="font-bs text-6xl md:text-9xl font-bold text-black uppercase tracking-tighter leading-none tracking-tight ">
+        {/* Mobile: text-6xl. Laptop: text-9xl */}
+        <h2 className="font-bs text-6xl md:text-9xl font-bold text-black uppercase tracking-tighter leading-none tracking-tight">
           PEOPLE
         </h2>
       </div>
-     
-
     </section>
   );
 };

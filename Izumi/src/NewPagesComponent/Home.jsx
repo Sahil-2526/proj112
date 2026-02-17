@@ -7,11 +7,10 @@ const Home = () => {
       id="home" 
       className="relative w-full h-screen overflow-hidden border-1 border-black"
     >
-      {/* 1. added 'absolute inset-0' to make it fill the section
-          2. added 'bg-cover bg-center' so the SVG scales correctly
-      */}
       <div 
-        className="absolute inset-0 w-full h-full bg-cover bg-center top-30"
+        // Mobile: bg-center or bg-top to focus on character face
+        // Laptop: bg-center
+        className="absolute inset-0 w-full h-full bg-cover bg-center md:bg-center top-0 md:top-30"
         style={{ backgroundImage: `url(${homeBg})` }}
       />
     </section>

@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
 const Sponsor = () => {
@@ -11,8 +10,6 @@ const Sponsor = () => {
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
-      
-      // Animate the Title (Scale up from center)
       gsap.fromTo(titleRef.current,
         { scale: 0.5, opacity: 0 }, 
         {
@@ -27,30 +24,28 @@ const Sponsor = () => {
           }
         }
       );
-
     }, sectionRef);
 
-    return () => ctx.revert(); // Cleanup
+    return () => ctx.revert();
   }, []);
 
   return (
     <section 
       ref={sectionRef} 
       id="sponsors" 
-      // Added 'flex justify-center items-center' to center everything
-      className="relative w-full h-screen  overflow-hidden flex justify-center border-1 border-black"
+      className="relative w-full h-screen overflow-hidden flex justify-center items-center border-1 border-black"
     >
-      {/* --- CENTER TEXT --- */}
       <div 
         ref={titleRef}
-        // Removed absolute positioning, now it flows naturally in the center
-        className="z-20 text-center mix-blend-difference bg-black h-[10vw] relative top-30"
+        // Mobile: h-auto, top-0
+        // Laptop (md): h-[10vw], top-30
+        className="z-20 text-center mix-blend-difference bg-black h-auto md:h-[10vw] relative top-0 md:top-30"
       >
-        <h2 className="font-bs 6xl md:text-9xl font-bold text-white uppercase tracking-tight">
+        {/* Mobile: text-5xl. Laptop: text-9xl */}
+        <h2 className="font-bs text-5xl md:text-9xl font-bold text-white uppercase tracking-tight p-4 md:p-0">
           SPONSORS
         </h2>
       </div>
-
     </section>
   );
 };
