@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@font-face {
+  font-family: 'BhayaKaFont';
+  src: url('./assets/fonts/MyFont-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
