@@ -1,37 +1,35 @@
-import React from 'react';
+import React from "react";
 
-// 1. Import your different images
-import laptopBg from '../assets/about_section.svg';      // Laptop
-import tabletBg from '../assets/tablet_about.svg';  // Tablet
-import mobileBg from '../assets/phone_about.svg';  // Mobile
+// Images
+import laptopBg from "../assets/about_section.svg"; // Laptop
+import tabletBg from "../assets/tablet_about.svg"; // Tablet
+import mobileBg from "../assets/phone_about.svg";  // Mobile
 
-const Home = () => {
+const About = () => {
   return (
-    <section 
-      id="home" 
-      // Flexbox centers the image container perfectly in the screen
-      className="relative w-full h-screen overflow-hidden flex items-center justify-center"
+    <section
+      id="about"
+      className="relative w-full h-screen overflow-hidden flex items-center justify-center "
     >
-      <picture className="flex items-center justify-center w-full h-full ">
-        {/* LAPTOP (Min-width: 1024px) */}
-        <source 
-          media="(min-width: 1024px)" 
-          srcSet={laptopBg} 
-        />
-        
-        {/* TABLET (Min-width: 768px) */}
-        <source 
-          media="(min-width: 768px)" 
-          srcSet={tabletBg} 
-        />
+      {/* --- TEXT OVERLAY CENTERED --- */}
+      <div className="absolute inset-0 flex top-40 md:top-30 lg:top-45 lg:left-[-15vw] justify-center z-10 pointer-events-none flex justify-center">
+        <h1 className="text-white text-[8vw] md:text-[8vw] lg:text-[9vw] font-bold font-oswald tracking-tighter uppercase drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)] text-center">
+          ABOUT AHOUBA
+        </h1>
+      </div>
 
-        {/* MOBILE (Default) & Main Image styling */}
-        <img 
-          src={mobileBg} 
+      {/* --- BACKGROUND IMAGES --- */}
+      <picture className="flex relative w-full h-full items-center justify-center">
+        {/* LAPTOP */}
+        <source media="(min-width: 1024px)" srcSet={laptopBg} />
+
+        {/* TABLET */}
+        <source media="(min-width: 768px)" srcSet={tabletBg} />
+
+        {/* MOBILE */}
+        <img
+          src={mobileBg}
           alt="About Background"
-          // logic: 
-          // 1. w-[95vw] h-[95vh]: Sets the image size to 95% of the viewport (like your div example).
-          // 2. object-contain: Ensures the whole image is visible (like bg-contain).
           className="w-[95vw] h-[95vh] object-contain object-center"
         />
       </picture>
@@ -39,4 +37,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default About;
