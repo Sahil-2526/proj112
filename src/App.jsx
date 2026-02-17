@@ -105,23 +105,23 @@ function App() {
       >
         <Navbar />
         
-        <section id="home" className="w-full h-screen flex items-center justify-center">
+        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
           <Home />
         </section>
 
-        <section id="about" className="w-full min-h-screen flex items-center justify-center">
+        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
           <About />
         </section>
         
-        <section id="event" className="w-full min-h-screen flex items-center justify-center">
+        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
           <Event />
         </section>
 
-        <section id="people" className="w-full min-h-screen flex items-center justify-center">
+        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
           <People />
         </section>
 
-        <section id="people" className="w-full min-h-screen flex items-center justify-center">
+        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
           <Sponsors />
         </section>
       </div>

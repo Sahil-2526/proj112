@@ -39,7 +39,7 @@ const EventSection = () => {
     <section 
       ref={sectionRef} 
       id="event" 
-      className="relative w-full h-screen flex items-center justify-center overflow-hidden border-1 border-black"
+      className="relative w-full h-screen flex items-center justify-center overflow-hidden"
     >
       <div className="w-full h-[60vh] bg-white/80 shadow-2xl z-10 flex items-center justify-center">
       </div>

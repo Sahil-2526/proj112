@@ -33,7 +33,7 @@ const People = () => {
     <section 
       ref={sectionRef} 
       id="sponsor" 
-      className="relative w-full h-screen overflow-hidden border-t border-white/10 left-0 border-1 border-black"
+      className="relative w-full h-screen overflow-hidden  left-0 "
     >
       <div 
         ref={titleRef}

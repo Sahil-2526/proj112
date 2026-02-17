@@ -35,7 +35,7 @@ const Navbar = () => {
             key={item}
             // Mobile: text-sm, tracking-normal
             // Laptop (md): text-2xl, tracking-[0.2em]
-            className="nav-item font-bs text-white font-bold hover:text-yellow-500 transition-colors duration-300 text-sm md:text-2xl tracking-tight flex items-center gap-1 md:gap-2 group uppercase flex-shrink-0"
+            className="nav-item font-bhayakafont text-white font-bold hover:text-yellow-500 transition-colors duration-300 text-sm md:text-2xl tracking-tight flex items-center gap-1 md:gap-2 group uppercase flex-shrink-0"
           >
             <span className="w-0 h-[2px] md:h-[3px] bg-yellow-500 transition-all duration-300 group-hover:w-4 md:group-hover:w-6 rounded-full"></span>
             {item}
