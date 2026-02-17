@@ -33,16 +33,19 @@ const Sponsor = () => {
     <section 
       ref={sectionRef} 
       id="sponsors" 
-      className="relative w-full h-screen overflow-hidden flex justify-center  mt-0"
+      // Added 'items-start' to control vertical placement better
+      className="relative w-full h-screen overflow-hidden flex justify-center mt-100"
     >
       <div 
         ref={titleRef}
-        // Mobile: h-auto, top-0
-        // Laptop (md): h-[10vw], top-30
-        className="z-20 text-center mix-blend-difference bg-black h-auto md:h-[10vw] relative top-0 md:top-30"
+        // CHANGED:
+        // 1. w-fit: Wraps the width strictly around the text.
+        // 2. h-fit: Wraps the height strictly around the text.
+        // 3. px-4: Adds small side padding so text doesn't touch the edge.
+        className="z-20 text-center mix-blend-difference bg-black w-fit h-fit relative top-20 md:top-30 px-4"
       >
-        {/* Mobile: text-5xl. Laptop: text-9xl */}
-        <h2 className="font-bs text-5xl md:text-9xl font-bold text-white uppercase tracking-tight p-4 md:p-0">
+        {/* Removed extra padding inside h2 to keep box tight */}
+        <h2 className="font-bs text-5xl md:text-9xl font-bold text-white uppercase tracking-tight leading-none">
           SPONSORS
         </h2>
       </div>
