@@ -117,11 +117,11 @@ function App() {
           <Event />
         </section>
 
-        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
+        <section id="people" className="w-screen h-[70vh] md:h-screen flex items-center justify-center">
           <People />
         </section>
 
-        <section id="people" className="w-full h-[70vh] md:h-screen flex items-center justify-center">
+        <section id="people" className="w-screen h-[70vh] md:h-screen flex items-center justify-center">
           <Sponsors />
         </section>
       </div>

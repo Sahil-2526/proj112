@@ -219,7 +219,7 @@ const EventSection = () => {
                         3. DESKTOP (> 950px): 
                         - Split Layout: left-[15%]
                         ======================================================== */
-                     min-[950px]:left-[35%] min-[950px]:translate-x-0 min-[950px]:w-[35%] min-[950px]:h-[130%] min-[950px]:top-55"
+                     min-[950px]:left-[20%] min-[950px]:translate-x-0 min-[950px]:w-[35%] min-[950px]:h-[130%] min-[950px]:top-55"
         >
           <EventCarousel />
         </div>

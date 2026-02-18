@@ -34,9 +34,9 @@ const Home = () => {
           ------------------------------------------------------ */}
       <PhoneBg 
         // LOGIC: Visible by default, Hidden at 324px
-        className={`block min-[324px]:hidden ${characterLogic} top-0
+        className={`block min-[324px]:hidden ${characterLogic}  
           /* Phone Specific Scales */
-          [&_#orange-character]:scale-[3] 
+          [&_#orange-character]:scale-[1.1]
           [&_#white-div]:scale-y-[1.1] [&_#black-background]:scale-y-[1.1]
           [&_#white-div]:origin-bottom [&_#black-background]:origin-bottom
         `}
@@ -50,8 +50,8 @@ const Home = () => {
         // LOGIC: Hidden default, Block at 324px, Hidden again at 463px
         className={`hidden min-[324px]:block min-[463px]:hidden ${characterLogic} top-0
           /* Tablet Specific Scales (Intermediate size) */
-          [&_#orange-character]:scale-[2.5] 
-          [&_#white-div]:scale-y-[1.15] [&_#black-background]:scale-y-[1.15]
+          [&_#orange-character]:scale-[2]
+          [&_#white-div]:scale-y-[1] [&_#black-background]:scale-y-[1.15]
           [&_#white-div]:origin-bottom [&_#black-background]:origin-bottom
         `}
         aria-label="Tablet Hero"
