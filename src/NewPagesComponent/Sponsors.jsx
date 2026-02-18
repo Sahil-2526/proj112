@@ -44,7 +44,6 @@ const Sponsor = () => {
   const mandalaRef = useRef(null);
   const cardsRef = useRef([]);
   
-  // State for mobile click interaction
   const [activeId, setActiveId] = useState(null);
 
   useLayoutEffect(() => {
@@ -63,8 +62,10 @@ const Sponsor = () => {
       // DESKTOP: 3D Mouse Parallax & Entrance
       mm.add("(min-width: 800px)", () => {
         const handleMouseMove = (e) => {
-          const xPos = (e.clientX / window.innerWidth - 0.5) * 20;
-          const yPos = (e.clientY / window.innerHeight - 0.5) * 20;
+          // --- INCREASED MULTIPLIER FOR MORE MOVEMENT (40) ---
+          const xPos = (e.clientX / window.innerWidth - 0.5) * 40;
+          const yPos = (e.clientY / window.innerHeight - 0.5) * 40;
+          
           gsap.to(containerRef.current, {
             rotateY: xPos,
             rotateX: -yPos,
@@ -77,7 +78,7 @@ const Sponsor = () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top bottom",
+            start: "top 70%",
             toggleActions: "play none none reverse"
           }
         });
@@ -138,6 +139,19 @@ const Sponsor = () => {
       className="relative w-full min-h-screen md:h-[150vh] flex flex-col items-center justify-center overflow-hidden bg-[#050505]/30 perspective-2000 py-20 md:py-0"
     >
       {/* --- BACKGROUND --- */}
+      
+      {/* Mandala */}
+      <div 
+        ref={mandalaRef}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] md:w-[150vh] md:h-[150vh] opacity-30 pointer-events-none z-0"
+      >
+        <svg viewBox="0 0 500 500" className="w-full h-full text-white fill-current">
+           <circle cx="250" cy="250" r="240" fill="none" stroke="currentColor" strokeWidth="1" />
+           <circle cx="250" cy="250" r="180" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="10 20" />
+           <path d="M250 10 L300 180 L480 250 L300 320 L250 490 L200 320 L20 250 L200 180 Z" fill="none" stroke="currentColor" strokeWidth="1" />
+           <rect x="150" y="150" width="200" height="200" fill="none" stroke="currentColor" strokeWidth="1" transform="rotate(45 250 250)" />
+        </svg>
+      </div>
 
       {/* Sakura Rain */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -166,6 +180,9 @@ const Sponsor = () => {
 
       {/* --- TITLE --- */}
       <div ref={titleRef} className="relative z-20 mb-12 md:mb-10 text-center mix-blend-difference px-4">
+        <div className="inline-block border-b-2 border-white pb-2 mb-2">
+           <span className="text-[10px] md:text-xs font-mono tracking-[1em] text-white uppercase">Official Partners</span>
+        </div>
         <h2 className="font-bs text-6xl md:text-[10rem] font-black text-black uppercase tracking-tighter leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">
           SPONSORS
         </h2>

@@ -7,9 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 const YourNameSection = ({ globalTriggerRef }) => {
   const sectionRef = useRef(null);
   const bigDivRef = useRef(null);
-  const stringPathRef = useRef(null); // Reference for the path itself
+  const stringPathRef = useRef(null);
   const auroraContainerRef = useRef(null);
-  const cloudsRef = useRef(null);
   
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -17,7 +16,7 @@ const YourNameSection = ({ globalTriggerRef }) => {
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     return alphabet.map((char, index) => ({
       id: char,
-      title: `TWILIGHT HOUR ${char}`,
+      title: `NODE ${char}`,
       desc: `THREAD OF FATE ${index < 9 ? '0' + (index + 1) : index + 1}`,
       bio: `Timeline diverging at Node ${char}. The comet trail leaves a soft glow across the winter horizon. The cold air carries the sound of the lake's heartbeat.`,
       img: [
@@ -30,57 +29,29 @@ const YourNameSection = ({ globalTriggerRef }) => {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      
-      // --- 1. BIG RANDOM ORGANIC THREAD ANIMATION ---
       const stringPath = stringPathRef.current;
-      const waveConfig = { 
-        p1: 0, p2: 0, p3: 0, 
-        amp: 60 
-      };
+      const waveConfig = { p1: 0, p2: 0, p3: 0, amp: 60 };
 
       gsap.to(waveConfig, {
-        p1: Math.PI * 4,
-        p2: Math.PI * 2,
-        p3: Math.PI * 3,
-        amp: 150, 
-        repeat: -1,
-        duration: 14,
-        yoyo: true,
-        ease: "sine.inOut",
+        p1: Math.PI * 4, p2: Math.PI * 2, p3: Math.PI * 3,
+        amp: 150, repeat: -1, duration: 14, yoyo: true, ease: "sine.inOut",
         onUpdate: () => {
           const a = waveConfig.amp;
           const y1 = 450 + Math.sin(waveConfig.p1) * a;
           const y2 = 450 + Math.cos(waveConfig.p2) * (a * 1.3); 
           const y3 = 450 + Math.sin(waveConfig.p3) * (a * 0.8);
-          const newPath = `M-200,450 C200,${y1} 500,${y2} 720,${y3} C940,${y2} 1300,${y1} 1700,450`;
+          const newPath = `M-200,450 C200,200 500,${y2} 720,${y3} C940,${y2} 1300,${y1} 1700,450`;
           stringPath.setAttribute("d", newPath);
         }
       });
 
-      gsap.to(".heading-aurora-glow", {
-        x: "random(-30, 30)",
-        skewX: "random(-15, 15)",
-        duration: 6,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-
-      gsap.to(".string-svg", {
-        x: -50,
-        duration: 10,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-
+      // Subtle glow animation for the monochromatic "aurora"
       const layers = gsap.utils.toArray(".aurora-layer");
       layers.forEach((layer, i) => {
         gsap.to(layer, {
           x: "random(-15, 15)%",
           y: "random(-10, 10)%",
-          skewX: "random(-20, 20)",
-          opacity: "random(0.3, 0.6)",
+          opacity: "random(0.1, 0.2)", // Kept very subtle for B&W theme
           duration: "random(6, 12)",
           repeat: -1,
           yoyo: true,
@@ -89,21 +60,12 @@ const YourNameSection = ({ globalTriggerRef }) => {
         });
       });
 
-      gsap.to(".cloud-layer", {
-        x: "+=30",
-        duration: 15,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: 3
-      });
-
       const flakes = gsap.utils.toArray(".snowflake");
       flakes.forEach((flake) => {
         gsap.set(flake, { 
           x: gsap.utils.random(0, window.innerWidth), 
           y: gsap.utils.random(-100, -10),
-          opacity: gsap.utils.random(0.3, 0.8),
+          opacity: gsap.utils.random(0.4, 0.9),
           scale: gsap.utils.random(0.3, 0.7)
         });
         gsap.to(flake, {
@@ -115,87 +77,71 @@ const YourNameSection = ({ globalTriggerRef }) => {
           repeat: -1,
         });
       });
-
-      const triggerElement = globalTriggerRef?.current || sectionRef.current;
-      gsap.from(".list-item-text", { 
-        x: -20, 
-        opacity: 0, 
-        filter: "blur(5px)",
-        stagger: 0.04, 
-        duration: 1, 
-        ease: "power3.out",
-        scrollTrigger: {
-            trigger: triggerElement,
-            start: globalTriggerRef ? "70% center" : "top center", 
-        }
-      });
-
     }, sectionRef);
     return () => ctx.revert();
-  }, [globalTriggerRef]);
+  }, []);
 
   const handleItemClick = (index) => {
     if (index === activeIndex) return;
     const tl = gsap.timeline();
-    tl.to(bigDivRef.current, { opacity: 0, y: 10, duration: 0.2, ease: "power2.in", onComplete: () => setActiveIndex(index) })
-      .to(bigDivRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+    tl.to(bigDivRef.current, { opacity: 0, scale: 0.98, duration: 0.2, ease: "power2.in", onComplete: () => setActiveIndex(index) })
+      .to(bigDivRef.current, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" });
   };
 
   return (
-    <div ref={sectionRef} className="relative w-full min-h-screen overflow-hidden flex flex-col items-center justify-start px-4 md:px-10 py-12 md:py-16 bg-[#070b14] font-sans">
+    <div ref={sectionRef} className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 md:px-10 bg-black font-sans">
       
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a101e] via-[#1a1133] to-[#05080f] -z-20"></div>
+      {/* --- BLACK AND WHITE GRADIENT BACKGROUND --- */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-[#1a1a1a] to-[#000000] -z-20"></div>
       
-      <div ref={auroraContainerRef} className="absolute top-[-10%] left-0 w-full h-[60vh] z-0 pointer-events-none overflow-hidden mix-blend-screen opacity-50">
-        <div className="aurora-layer absolute top-0 left-[10%] w-[80%] h-[150px] bg-[#00F3FF] rounded-full blur-[100px] opacity-40 origin-center"></div>
-        <div className="aurora-layer absolute top-[50px] left-[20%] w-[60%] h-[200px] bg-[#8000ff] rounded-full blur-[120px] opacity-30 origin-center"></div>
-        <div className="aurora-layer absolute top-[20px] left-[40%] w-[70%] h-[180px] bg-[#FF007A] rounded-full blur-[110px] opacity-25 origin-center"></div>
+      {/* MANGA TEXTURE OVERLAY */}
+      <div className="absolute inset-0 opacity-[0.15] pointer-events-none z-0" 
+           style={{ backgroundImage: `radial-gradient(white 1px, transparent 0)`, backgroundSize: '16px 16px' }} 
+      />
+      
+      {/* MONOCHROMATIC CELESTIAL GLOWS */}
+      <div ref={auroraContainerRef} className="absolute inset-0 z-0 pointer-events-none overflow-hidden mix-blend-overlay opacity-30">
+        <div className="aurora-layer absolute top-0 left-[10%] w-[80%] h-[300px] bg-white rounded-full blur-[120px] origin-center"></div>
+        <div className="aurora-layer absolute bottom-0 right-[10%] w-[60%] h-[400px] bg-zinc-600 rounded-full blur-[150px] origin-center"></div>
       </div>
 
-      <div className="absolute inset-0 opacity-40 z-[-15]" style={{ backgroundImage: 'radial-gradient(white 1px, transparent 1px)', backgroundSize: '80px 80px' }}></div>
-
+      {/* THE RED THREAD (FOCAL POINT) */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-50 mix-blend-screen">
         <svg className="string-svg w-full h-full" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
-            <path ref={stringPathRef} d="M-200,450 C200,200 400,800 720,450 C1040,100 1240,700 1700,450" stroke="#ff4d4d" strokeWidth="3" strokeLinecap="round" filter="url(#string-glow)"/>
+            <path ref={stringPathRef} d="M-200,450 C200,200 400,800 720,450 C1040,100 1240,700 1700,450" stroke="#C2410C" strokeWidth="3" strokeLinecap="round" filter="url(#string-glow)"/>
             <defs><filter id="string-glow"><feGaussianBlur stdDeviation="3" result="blur" /><feComposite in="SourceGraphic" in2="blur" operator="over" /></filter></defs>
         </svg>
       </div>
 
-      {/* --- TOP HEADING SECTION (Gap Decreased) --- */}
-      <div className="relative z-30 flex flex-col items-center mt-5"> 
-        <div className="heading-aurora-glow absolute -top-10 w-[300px] h-[100px] bg-[#ff007a]/40 blur-[70px] rounded-full pointer-events-none opacity-60"></div>
-        <h1 className="text-white text-5xl md:text-7xl font-bold tracking-[0.05em] uppercase drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-          Events
+      {/* --- HEADING --- */}
+      <div className="relative z-30 flex flex-col items-center mb-10"> 
+        <h1 className="text-white text-5xl md:text-7xl font-black tracking-tighter uppercase italic drop-shadow-[4px_4px_0px_rgba(194,65,12,0.6)]">
+          EVENTS
         </h1>
-        <div className="w-44 h-[2px] bg-gradient-to-r from-transparent via-[#ff4d4d] to-transparent mt-2 opacity-70"></div>
+        <div className="w-40 h-1.5 bg-orange-700 mt-2 skew-x-[-20deg]"></div>
       </div>
 
-      {/* Main Content (Gap to heading decreased) */}
-      <div className="relative z-10 flex flex-col md:flex-row w-full max-w-7xl h-full md:h-[70vh] gap-8 md:gap-16 justify-center items-center mt-0">
+      {/* --- SYMMETRICAL STAGE --- */}
+      <div className="relative z-10 flex flex-col md:flex-row w-full max-w-7xl h-[65vh] gap-8 md:gap-16 justify-center items-center">
         
         {/* LEFT LIST */}
-        <div className="order-2 md:order-1 flex flex-col w-full md:w-[45%] h-[50vh] md:h-[65vh] overflow-y-auto overflow-x-visible no-scrollbar pr-20 z-20 select-none mask-fade">
-          <div className="flex flex-col gap-6 pl-4 md:pl-8 py-10">
+        <div className="w-full md:w-[40%] h-full overflow-y-auto no-scrollbar mask-fade flex flex-col">
+          <div className="flex flex-col gap-8 py-10 pr-6">
             {data.map((item, i) => (
                 <div 
                   key={item.id} 
                   onClick={() => handleItemClick(i)} 
-                  className="group cursor-pointer flex items-center gap-5 transition-all duration-500"
-                  style={{ 
-                    paddingTop: activeIndex === i ? '15px' : '0px',
-                    paddingBottom: activeIndex === i ? '15px' : '0px',
-                  }}
+                  className="group cursor-pointer flex items-center gap-6 transition-all duration-500"
                 >
-                  <span className={`text-[10px] font-sans font-bold tracking-widest transition-all duration-300 ${activeIndex === i ? "text-[#ff4d4d]" : "text-indigo-200/30"}`}>
+                  <span className={`text-xs font-black italic transition-all duration-300 ${activeIndex === i ? "text-orange-600 scale-125" : "text-zinc-600"}`}>
                     {i < 9 ? `0${i + 1}` : i + 1}
                   </span>
                   <div className="list-item-text flex flex-col">
                     <h4 
-                      className={`text-xl md:text-4xl font-semibold tracking-tight transition-all duration-500 leading-none ${activeIndex === i ? "text-white drop-shadow-[0_0_8px_#ff4d4d]" : "text-slate-500 group-hover:text-indigo-200 "}`}
+                      className={`text-2xl md:text-5xl font-black italic tracking-tighter transition-all duration-500 leading-none uppercase ${activeIndex === i ? "text-white" : "text-zinc-800 group-hover:text-zinc-500"}`}
                       style={{ 
-                        transform: activeIndex === i ? 'scale(1.2)' : 'scale(1)',
-                        transformOrigin: 'left center',
-                        display: 'inline-block'        
+                        transform: activeIndex === i ? 'scale(1.05) skewX(-10deg)' : 'scale(1)',
+                        transformOrigin: 'left center'       
                       }}
                     >
                       {item.title}
@@ -206,40 +152,41 @@ const YourNameSection = ({ globalTriggerRef }) => {
           </div>
         </div>
 
-        {/* RIGHT CARD */}
-        <div className="order-1 md:order-2 w-full md:w-[65%] flex items-center justify-center z-10">
+        {/* RIGHT DISPLAY */}
+        <div className="w-full md:w-[60%] h-full flex items-center justify-center">
           <div 
             ref={bigDivRef} 
-            className="relative w-full h-[45vh] md:h-[60vh] bg-white/[0.01] backdrop-blur-[10px] rounded-[1rem] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] p-12 flex flex-col justify-center overflow-hidden"
+            className="relative w-full h-full bg-[#111] border-l-8 border-orange-700 shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] p-10 flex flex-col justify-center overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-            <div className="absolute -top-40 -right-40 w-[30rem] h-[30rem] bg-[#ff4d4d]/5 rounded-full blur-[100px] pointer-events-none"></div>
+            {/* Fine Screen-tone Texture inside card */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `radial-gradient(white 1px, transparent 0)`, backgroundSize: '6px 6px' }} />
 
-            <div className="absolute top-6 right-6 md:top-[3vw] md:right-[3vw] w-[24vw] h-[24vw] md:w-[14vw] md:h-[14vw] rounded-full border border-white/10 shadow-xl overflow-hidden z-20 pointer-events-none">
-                <img src={data[activeIndex].img} alt="" className="w-full h-full object-cover opacity-80 mix-blend-lighten" />
+            <div className="absolute top-10 right-10 w-40 h-40 md:w-56 md:h-56 border-2 border-white/20 shadow-2xl overflow-hidden z-20 pointer-events-none -rotate-2">
+                <img src={data[activeIndex].img} alt="" className="w-full h-full object-cover grayscale contrast-125 brightness-75 mix-blend-screen" />
             </div>
 
             <div className="relative z-10 w-full max-w-[70%] text-left">
-              <div className="flex items-center gap-3 mb-6 opacity-70">
-                <div className="w-10 h-[1px] bg-[#ff4d4d]"></div>
-                <span className="text-white text-[10px] tracking-[0.4em] uppercase">Fragment // {data[activeIndex].id}</span>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-14 h-2 bg-orange-700 skew-x-[-20deg]"></div>
+                <span className="text-orange-600 text-[11px] font-black tracking-[0.4em] uppercase italic">TIMELINE // {data[activeIndex].id}</span>
               </div>
-              <h2 className="text-4xl md:text-[4vw] font-bold text-white mb-6 tracking-tight leading-[0.9] drop-shadow-md">
+              <h2 className="text-4xl md:text-[5vw] font-black text-white mb-5 tracking-tighter leading-[0.8] uppercase italic">
                 {data[activeIndex].title}
               </h2>
-              <p className="text-sm md:text-xl text-indigo-100/70 leading-relaxed font-light pl-6 border-l border-white/10 py-2 italic">
+              <p className="text-sm md:text-xl text-zinc-500 leading-tight font-medium pl-5 border-l-2 border-orange-700/50 py-2 italic uppercase">
                 {data[activeIndex].bio}
               </p>
             </div>
-            <div className="absolute bottom-12 right-12 opacity-30 text-[9px] font-sans text-white tracking-[0.5em]">KIMI_NO_NA_WA_SYSTEM</div>
+            
+            <div className="absolute bottom-10 right-10 opacity-10 text-3xl font-black text-white italic tracking-tighter select-none uppercase">End_Of_Chapter</div>
           </div>
         </div>
       </div>
 
- {/* SNOW LAYER (TOP LAYER) */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+      {/* SNOW LAYER */}
+      <div className="absolute inset-0 z-50 pointer-events-none overflow-hidden">
         {[...Array(60)].map((_, i) => (
-            <div key={`snow-${i}`} className="snowflake absolute bg-white rounded-full blur-[0.5px]" style={{ width: '6px', height: '6px', boxShadow: "0 0 4px rgba(255, 255, 255, 0.5)" }} />
+            <div key={`snow-${i}`} className="snowflake absolute bg-white rounded-full" style={{ width: '3px', height: '3px', boxShadow: '0 0 10px white' }} />
         ))}
       </div>
 
