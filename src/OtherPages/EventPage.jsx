@@ -1,205 +1,262 @@
-import React, { useRef, useLayoutEffect, useState, useMemo } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useState, useEffect, useRef, useMemo, useLayoutEffect } from 'react';
+import gsap from 'gsap';
 
-gsap.registerPlugin(ScrollTrigger);
+// ==========================================
+// 1. FLEXIBLE EVENT DATA (26 Unique Events)
+// ==========================================
+const EVENT_DATA = [
+  { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE PROGRAMMING", desc: "Test your algorithmic prowess in a high-stakes race against the clock.", bgImg: "https://picsum.photos/seed/cp1/1200/800" },
+  { id: 1, nodeId: "02", chapter: "EVENT 02", title: "TECH ART", desc: "Where creativity meets circuitry. Design visual masterpieces using code and hardware.", bgImg: "https://picsum.photos/seed/ta2/1200/800" },
+  { id: 2, nodeId: "03", chapter: "EVENT 03", title: "HACKATHON [OFFLINE]", desc: "24-48 hours of intense building, coffee, and innovation in a physical workspace.", bgImg: "https://picsum.photos/seed/ho3/1200/800" },
+  { id: 3, nodeId: "04", chapter: "EVENT 04", title: "HACKATHON [ONLINE]", desc: "Global collaboration from your own desk. Build the future of software and web.", bgImg: "https://picsum.photos/seed/hon4/1200/800" },
+  { id: 4, nodeId: "05", chapter: "EVENT 05", title: "CODE-HUNT", desc: "Solve riddles hidden within source code to find the ultimate treasure.", bgImg: "https://picsum.photos/seed/ch5/1200/800" },
+  { id: 5, nodeId: "06", chapter: "EVENT 06", title: "CTF (CAPTURE THE FLAG)", desc: "Navigate through vulnerabilities and secure the system in this cybersecurity challenge.", bgImg: "https://picsum.photos/seed/ctf6/1200/800" },
+  { id: 6, nodeId: "07", chapter: "EVENT 07", title: "TYPING TEST", desc: "Speed and accuracy are your only weapons. Reach the highest WPM to win.", bgImg: "https://picsum.photos/seed/tt7/1200/800" },
+  { id: 7, nodeId: "08", chapter: "EVENT 08", title: "AUDIO EDITING", desc: "Master the waves. Create immersive soundscapes and crystal clear mixes.", bgImg: "https://picsum.photos/seed/ae8/1200/800" },
+  { id: 8, nodeId: "09", chapter: "EVENT 09", title: "VIDEO EDITING", desc: "Stitch reality together. Tell a story through motion, cuts, and color grading.", bgImg: "https://picsum.photos/seed/ve9/1200/800" },
+  { id: 9, nodeId: "10", chapter: "EVENT 10", title: "UI/UX DESIGN", desc: "Craft seamless user journeys and beautiful interfaces that define the digital age.", bgImg: "https://picsum.photos/seed/ui10/1200/800" },
+  { id: 10, nodeId: "11", chapter: "EVENT 11", title: "APP DEVELOPMENT", desc: "Build functional mobile solutions that solve real-world problems in real time.", bgImg: "https://picsum.photos/seed/ad11/1200/800" },
+  { id: 11, nodeId: "12", chapter: "EVENT 12", title: "3-D DESIGN", desc: "Model three-dimensional worlds and characters from a blank digital canvas.", bgImg: "https://picsum.photos/seed/3d12/1200/800" },
+  { id: 12, nodeId: "13", chapter: "EVENT 13", title: "VALORANT [ONLINE]", desc: "Tactical precision meets supernatural abilities.Secure the website with your team.", bgImg: "https://picsum.photos/seed/val13/1200/800" },
+  { id: 13, nodeId: "14", chapter: "EVENT 14", title: "BGMI [ONLINE]", desc: "Drop into the battlegrounds and be the last squad standing in this tactical shooter.", bgImg: "https://picsum.photos/seed/bgmi14/1200/800" },
+  { id: 14, nodeId: "15", chapter: "EVENT 15", title: "FREE FIRE [ONLINE]", desc: "Fast-paced survival. Outwit and outgun your opponents in the ultimate showdown.", bgImg: "https://picsum.photos/seed/ff15/1200/800" },
+  { id: 15, nodeId: "16", chapter: "EVENT 16", title: "CHESS [ON-SITE]", desc: "The ultimate game of strategy. Outmaneuver the grandmasters in physical combat.", bgImg: "https://picsum.photos/seed/ch16/1200/800" },
+  { id: 16, nodeId: "17", chapter: "EVENT 17", title: "GAME-Y [ON-SITE]", desc: "A mystery gaming challenge designed to test your reflexes across multiple genres.", bgImg: "https://picsum.photos/seed/gy17/1200/800" },
+  { id: 17, nodeId: "18", chapter: "EVENT 18", title: "ARCADE", desc: "Relive the classics. High scores and flashing lights await the arcade king.", bgImg: "https://picsum.photos/seed/arc18/1200/800" },
+  { id: 18, nodeId: "19", chapter: "EVENT 19", title: "ROBOWAR", desc: "Sparks will fly. Metal-on-metal destruction in the ultimate bot arena.", bgImg: "https://picsum.photos/seed/rw19/1200/800" },
+  { id: 19, nodeId: "20", chapter: "EVENT 20", title: "LINE FOLLOWER", desc: "Precision engineering. Program your bot to navigate the path with zero error.", bgImg: "https://picsum.photos/seed/lf20/1200/800" },
+  { id: 20, nodeId: "21", chapter: "EVENT 21", title: "ROBO RACE", desc: "Built for speed. Drag race your robotic creations to the finish line.", bgImg: "https://picsum.photos/seed/rr21/1200/800" },
+  { id: 21, nodeId: "22", chapter: "EVENT 22", title: "CIRCUIT DESIGN", desc: "Logic gates and electron flows. Bridge the gap between components.", bgImg: "https://picsum.photos/seed/cd22/1200/800" },
+  { id: 22, nodeId: "23", chapter: "EVENT 23", title: "PCB DESIGN", desc: "The architecture of hardware. Lay out the traces that power modern devices.", bgImg: "https://picsum.photos/seed/pcb23/1200/800" },
+  { id: 23, nodeId: "24", chapter: "EVENT 24", title: "DRONE RACE", desc: "Aero-dynamic dominance. Navigate the air gates at blistering speeds.", bgImg: "https://picsum.photos/seed/dr24/1200/800" },
+  { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SUMO FIGHT", desc: "Pure power. Push the opponent out of the ring using clever weight distribution.", bgImg: "https://picsum.photos/seed/sf25/1200/800" },
+  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SCRAP TECH", desc: "Innovation from waste. Build functional tech using only recycled materials.", bgImg: "https://picsum.photos/seed/st26/1200/800" }
+].map(event => ({
+    ...event,
+    // Universal responsive sizes to handle long titles and descriptions
+    titleSize: "text-3xl md:text-5xl lg:text-7xl",
+    descSize: "text-[11px] md:text-sm lg:text-base"
+}));
 
-const YourNameSection = ({ globalTriggerRef }) => {
-  const sectionRef = useRef(null);
-  const bigDivRef = useRef(null);
-  const stringPathRef = useRef(null);
-  const auroraContainerRef = useRef(null);
-  
+const EventPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const data = useMemo(() => {
-    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-    return alphabet.map((char, index) => ({
-      id: char,
-      title: `NODE ${char}`,
-      desc: `THREAD OF FATE ${index < 9 ? '0' + (index + 1) : index + 1}`,
-      bio: `Timeline diverging at Node ${char}. The comet trail leaves a soft glow across the winter horizon. The cold air carries the sound of the lake's heartbeat.`,
-      img: [
-        "https://images.unsplash.com/photo-1506318137071-a8bcbf6d919d?q=80&w=500&auto=format&fit=crop", 
-        "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=500&auto=format&fit=crop", 
-        "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=500&auto=format&fit=crop"
-      ][index % 3]
-    }));
-  }, []);
+  const isAnimating = useRef(false);
+  const stringPathRef = useRef(null);
+  
+  const TOTAL_EVENTS = EVENT_DATA.length;
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const stringPath = stringPathRef.current;
-      const waveConfig = { p1: 0, p2: 0, p3: 0, amp: 60 };
-
+      const waveConfig = { p1: 0, p2: 0, p3: 0, amp: 80 };
       gsap.to(waveConfig, {
         p1: Math.PI * 4, p2: Math.PI * 2, p3: Math.PI * 3,
-        amp: 150, repeat: -1, duration: 14, yoyo: true, ease: "sine.inOut",
+        amp: 180, repeat: -1, duration: 15, yoyo: true, ease: "sine.inOut",
         onUpdate: () => {
           const a = waveConfig.amp;
-          const y1 = 450 + Math.sin(waveConfig.p1) * a;
-          const y2 = 450 + Math.cos(waveConfig.p2) * (a * 1.3); 
-          const y3 = 450 + Math.sin(waveConfig.p3) * (a * 0.8);
-          const newPath = `M-200,450 C200,200 500,${y2} 720,${y3} C940,${y2} 1300,${y1} 1700,450`;
-          stringPath.setAttribute("d", newPath);
+          const y1 = 500 + Math.sin(waveConfig.p1) * a;
+          const y2 = 500 + Math.cos(waveConfig.p2) * (a * 1.3); 
+          const y3 = 500 + Math.sin(waveConfig.p3) * (a * 0.8);
+          const newPath = `M-200,500 C200,200 500,${y2} 720,${y3} C940,${y2} 1300,${y1} 1700,500`;
+          if(stringPath) stringPath.setAttribute("d", newPath);
         }
       });
-
-      // Subtle glow animation for the monochromatic "aurora"
-      const layers = gsap.utils.toArray(".aurora-layer");
-      layers.forEach((layer, i) => {
-        gsap.to(layer, {
-          x: "random(-15, 15)%",
-          y: "random(-10, 10)%",
-          opacity: "random(0.1, 0.2)", // Kept very subtle for B&W theme
-          duration: "random(6, 12)",
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: i * 0.5
-        });
-      });
-
-      const flakes = gsap.utils.toArray(".snowflake");
-      flakes.forEach((flake) => {
-        gsap.set(flake, { 
-          x: gsap.utils.random(0, window.innerWidth), 
-          y: gsap.utils.random(-100, -10),
-          opacity: gsap.utils.random(0.4, 0.9),
-          scale: gsap.utils.random(0.3, 0.7)
-        });
-        gsap.to(flake, {
-          y: window.innerHeight + 100,
-          x: `+=${gsap.utils.random(-40, 40)}`, 
-          rotation: gsap.utils.random(0, 360),
-          duration: gsap.utils.random(10, 25),
-          ease: "none",
-          repeat: -1,
-        });
-      });
-    }, sectionRef);
+    });
     return () => ctx.revert();
   }, []);
 
-  const handleItemClick = (index) => {
-    if (index === activeIndex) return;
-    const tl = gsap.timeline();
-    tl.to(bigDivRef.current, { opacity: 0, scale: 0.98, duration: 0.2, ease: "power2.in", onComplete: () => setActiveIndex(index) })
-      .to(bigDivRef.current, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" });
+  const getShortestDiff = (index) => {
+    let diff = (index - activeIndex) % TOTAL_EVENTS;
+    if (diff < 0) diff += TOTAL_EVENTS;
+    if (diff > TOTAL_EVENTS / 2) diff -= TOTAL_EVENTS;
+    return diff;
+  };
+
+  const handleWheel = (e) => {
+    if (isAnimating.current) return;
+    if (e.deltaY > 10) nextEvent();
+    else if (e.deltaY < -10) prevEvent();
+  };
+
+  const nextEvent = () => {
+    isAnimating.current = true;
+    setActiveIndex((prev) => (prev + 1) % TOTAL_EVENTS);
+    setTimeout(() => { isAnimating.current = false; }, 650); 
+  };
+
+  const prevEvent = () => {
+    isAnimating.current = true;
+    setActiveIndex((prev) => (prev - 1 + TOTAL_EVENTS) % TOTAL_EVENTS);
+    setTimeout(() => { isAnimating.current = false; }, 650);
+  };
+
+  const goToEvent = (index) => {
+    if (isAnimating.current || activeIndex === index) return;
+    isAnimating.current = true;
+    setActiveIndex(index);
+    setTimeout(() => { isAnimating.current = false; }, 650);
+  };
+
+  const touchStartY = useRef(0);
+  const handleTouchStart = (e) => { touchStartY.current = e.touches[0].clientY; };
+  const handleTouchEnd = (e) => {
+    const touchEndY = e.changedTouches[0].clientY;
+    const diff = touchStartY.current - touchEndY;
+    if (Math.abs(diff) > 20) {
+      if (diff > 0) nextEvent();
+      else prevEvent();
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") nextEvent();
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") prevEvent();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const getContainerStyles = (index) => {
+    const diff = getShortestDiff(index);
+    let style = {
+      clipPath: 'polygon(35% 60%, 35% 60%, 35% 60%)', 
+      opacity: 0, zIndex: 0, pointerEvents: 'none',
+      backgroundColor: '#3f3f46', transitionDuration: '800ms', 
+    };
+
+    if (diff === 0) {
+      style = { ...style, clipPath: 'polygon(1% 1%, 99% 1%, 35% 56%)', opacity: 1, zIndex: 40, pointerEvents: 'auto', backgroundColor: '#52525b' };
+    } else if (diff === 1) {
+      style = { ...style, clipPath: 'polygon(99% 3%, 99% 99%, 38% 60%)', opacity: 0.8, zIndex: 30, pointerEvents: 'auto', backgroundColor: '#3f3f46' };
+    } else if (diff === 2) {
+      style = { ...style, clipPath: 'polygon(97% 99%, 1% 99%, 35% 64%)', opacity: 0.5, zIndex: 20, pointerEvents: 'none', backgroundColor: '#27272a' };
+    } else if (diff === -1) {
+      style = { ...style, clipPath: 'polygon(1% 97%, 1% 3%, 32% 60%)', opacity: 0.25, zIndex: 10, pointerEvents: 'auto', backgroundColor: '#18181b' };
+    } else if (diff === 3) {
+      style = { ...style, clipPath: 'polygon(100% 100%, 100% 100%, 35% 60%)', opacity: 0, zIndex: 5 };
+    } else if (diff === -2) {
+      style = { ...style, clipPath: 'polygon(0% 0%, 0% 0%, 35% 60%)', opacity: 0, zIndex: 5 };
+    }
+    return style;
+  };
+
+  const getContentStyles = (index) => {
+    const diff = getShortestDiff(index);
+    if (diff === 0) return { top: '22%', left: '45%', transform: 'translate(-50%, -50%) scale(1)' }; 
+    if (diff === 1) return { top: '50%', left: '75%', transform: 'translate(-50%, -50%) scale(0.85)' }; 
+    if (diff === 2) return { top: '82%', left: '45%', transform: 'translate(-50%, -50%) scale(0.6)' }; 
+    if (diff === -1) return { top: '50%', left: '15%', transform: 'translate(-50%, -50%) scale(0.4)' }; 
+    return { top: '50%', left: '50%', transform: 'translate(-50%, -50%) scale(0.1)' };
   };
 
   return (
-    <div ref={sectionRef} className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 md:px-10 bg-black font-sans">
+    <div 
+      className="fixed inset-0 w-full h-full bg-zinc-950 overflow-hidden select-none font-sans touch-none overscroll-none"
+      onWheel={handleWheel}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-30 mix-blend-multiply" style={{ backgroundImage: `radial-gradient(#111 1px, transparent 0)`, backgroundSize: '16px 16px' }} />
       
-      {/* --- BLACK AND WHITE GRADIENT BACKGROUND --- */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-[#1a1a1a] to-[#000000] -z-20"></div>
-      
-      {/* MANGA TEXTURE OVERLAY */}
-      <div className="absolute inset-0 opacity-[0.15] pointer-events-none z-0" 
-           style={{ backgroundImage: `radial-gradient(white 1px, transparent 0)`, backgroundSize: '16px 16px' }} 
-      />
-      
-      {/* MONOCHROMATIC CELESTIAL GLOWS */}
-      <div ref={auroraContainerRef} className="absolute inset-0 z-0 pointer-events-none overflow-hidden mix-blend-overlay opacity-30">
-        <div className="aurora-layer absolute top-0 left-[10%] w-[80%] h-[300px] bg-white rounded-full blur-[120px] origin-center"></div>
-        <div className="aurora-layer absolute bottom-0 right-[10%] w-[60%] h-[400px] bg-zinc-600 rounded-full blur-[150px] origin-center"></div>
-      </div>
-
-      {/* THE RED THREAD (FOCAL POINT) */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-50 mix-blend-screen">
-        <svg className="string-svg w-full h-full" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
-            <path ref={stringPathRef} d="M-200,450 C200,200 400,800 720,450 C1040,100 1240,700 1700,450" stroke="#C2410C" strokeWidth="3" strokeLinecap="round" filter="url(#string-glow)"/>
-            <defs><filter id="string-glow"><feGaussianBlur stdDeviation="3" result="blur" /><feComposite in="SourceGraphic" in2="blur" operator="over" /></filter></defs>
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-80 mix-blend-screen filter drop-shadow-[0_0_15px_rgba(255,51,0,0.8)]">
+        <svg className="w-full h-full" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+            <path ref={stringPathRef} d="M-200,500 C200,200 400,800 720,500 C1040,100 1240,700 1700,500" stroke="#ff3300" strokeWidth="6" strokeLinecap="round" />
         </svg>
       </div>
 
-      {/* --- HEADING --- */}
-      <div className="relative z-30 flex flex-col items-center mb-10"> 
-        <h1 className="text-white text-5xl md:text-7xl font-black tracking-tighter uppercase italic drop-shadow-[4px_4px_0px_rgba(194,65,12,0.6)]">
-          EVENTS
-        </h1>
-        <div className="w-40 h-1.5 bg-orange-700 mt-2 skew-x-[-20deg]"></div>
+      <div className="absolute top-4 left-4 md:top-8 md:left-8 z-50 pointer-events-none">
+         <h1 className="text-white text-3xl md:text-6xl font-black italic tracking-tighter uppercase drop-shadow-[3px_3px_0px_rgba(194,65,12,1)]">
+           EVENTS
+         </h1>
+         <div className="text-orange-600 font-bold tracking-[0.2em] text-[8px] md:text-[10px] mt-1 uppercase">{TOTAL_EVENTS} EVENTS IN TOTAL</div>
       </div>
 
-      {/* --- SYMMETRICAL STAGE --- */}
-      <div className="relative z-10 flex flex-col md:flex-row w-full max-w-7xl h-[65vh] gap-8 md:gap-16 justify-center items-center">
-        
-        {/* LEFT LIST */}
-        <div className="w-full md:w-[40%] h-full overflow-y-auto no-scrollbar mask-fade flex flex-col">
-          <div className="flex flex-col gap-8 py-10 pr-6">
-            {data.map((item, i) => (
-                <div 
-                  key={item.id} 
-                  onClick={() => handleItemClick(i)} 
-                  className="group cursor-pointer flex items-center gap-6 transition-all duration-500"
-                >
-                  <span className={`text-xs font-black italic transition-all duration-300 ${activeIndex === i ? "text-orange-600 scale-125" : "text-zinc-600"}`}>
-                    {i < 9 ? `0${i + 1}` : i + 1}
-                  </span>
-                  <div className="list-item-text flex flex-col">
-                    <h4 
-                      className={`text-2xl md:text-5xl font-black italic tracking-tighter transition-all duration-500 leading-none uppercase ${activeIndex === i ? "text-white" : "text-zinc-800 group-hover:text-zinc-500"}`}
-                      style={{ 
-                        transform: activeIndex === i ? 'scale(1.05) skewX(-10deg)' : 'scale(1)',
-                        transformOrigin: 'left center'       
-                      }}
-                    >
-                      {item.title}
-                    </h4>
-                  </div>
-                </div>
-            ))}
-          </div>
-        </div>
-
-        {/* RIGHT DISPLAY */}
-        <div className="w-full md:w-[60%] h-full flex items-center justify-center">
-          <div 
-            ref={bigDivRef} 
-            className="relative w-full h-full bg-[#111] border-l-8 border-orange-700 shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] p-10 flex flex-col justify-center overflow-hidden"
-          >
-            {/* Fine Screen-tone Texture inside card */}
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `radial-gradient(white 1px, transparent 0)`, backgroundSize: '6px 6px' }} />
-
-            <div className="absolute top-10 right-10 w-40 h-40 md:w-56 md:h-56 border-2 border-white/20 shadow-2xl overflow-hidden z-20 pointer-events-none -rotate-2">
-                <img src={data[activeIndex].img} alt="" className="w-full h-full object-cover grayscale contrast-125 brightness-75 mix-blend-screen" />
-            </div>
-
-            <div className="relative z-10 w-full max-w-[70%] text-left">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-14 h-2 bg-orange-700 skew-x-[-20deg]"></div>
-                <span className="text-orange-600 text-[11px] font-black tracking-[0.4em] uppercase italic">TIMELINE // {data[activeIndex].id}</span>
+      {/* RIGHT SIDE TIMELINE INDEX */}
+      <div className="absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-50 h-[60vh] w-12 md:w-32 flex flex-col justify-center pointer-events-auto">
+        <div className="h-full w-full overflow-y-auto no-scrollbar mask-fade-y flex flex-col gap-2 md:gap-4 py-10">
+          {EVENT_DATA.map((event, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div key={event.id} onClick={() => goToEvent(index)} className={`group flex items-center justify-end gap-1 md:gap-3 cursor-pointer transition-all duration-300 ${isActive ? 'opacity-100' : 'opacity-20 hover:opacity-100'}`}>
+                <span className={`text-[8px] md:text-xs font-black transition-all duration-300 ${isActive ? 'text-orange-500 scale-125 origin-right' : 'text-white'}`}>
+                  {event.nodeId}
+                </span>
+                <div className={`h-[2px] transition-all duration-300 ${isActive ? 'w-4 md:w-8 bg-orange-600 shadow-[0_0_10px_rgba(234,88,12,0.8)]' : 'w-1 md:w-3 bg-white'}`} />
               </div>
-              <h2 className="text-4xl md:text-[5vw] font-black text-white mb-5 tracking-tighter leading-[0.8] uppercase italic">
-                {data[activeIndex].title}
-              </h2>
-              <p className="text-sm md:text-xl text-zinc-500 leading-tight font-medium pl-5 border-l-2 border-orange-700/50 py-2 italic uppercase">
-                {data[activeIndex].bio}
-              </p>
-            </div>
-            
-            <div className="absolute bottom-10 right-10 opacity-10 text-3xl font-black text-white italic tracking-tighter select-none uppercase">End_Of_Chapter</div>
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* SNOW LAYER */}
-      <div className="absolute inset-0 z-50 pointer-events-none overflow-hidden">
-        {[...Array(60)].map((_, i) => (
-            <div key={`snow-${i}`} className="snowflake absolute bg-white rounded-full" style={{ width: '3px', height: '3px', boxShadow: '0 0 10px white' }} />
-        ))}
+      <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
+        {EVENT_DATA.map((event, index) => {
+          const diff = getShortestDiff(index);
+          const isVisible = (diff >= -1 && diff <= 2);
+          const isNearby = (diff >= -2 && diff <= 3);
+          const styles = getContainerStyles(index);
+          
+          return (
+            <div key={event.id} className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: styles.zIndex }}>
+              <div 
+                className={`group absolute inset-0 w-full h-full overflow-hidden transition-all ease-[cubic-bezier(0.25,1,0.5,1)] hover:!duration-150 ${isVisible ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'}`}
+                style={{ clipPath: styles.clipPath, opacity: styles.opacity, backgroundColor: styles.backgroundColor, transitionDuration: styles.transitionDuration }}
+                onClick={() => { if (diff === 1) nextEvent(); if (diff === -1) prevEvent(); }}
+              >
+                {isNearby && (
+                  <>
+                    <img src={event.bgImg} alt="" loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-all duration-[400ms] group-hover:scale-110 ${diff === 0 ? 'grayscale-[20%] contrast-100 scale-100 opacity-90' : 'grayscale contrast-150 brightness-50 opacity-30'} group-hover:grayscale-0 group-hover:opacity-100`} />
+                    <div className="absolute inset-0 bg-zinc-950/40 mix-blend-multiply transition-opacity group-hover:opacity-0 pointer-events-none" />
+
+                    <div 
+                      className="absolute flex flex-col items-center justify-center text-center transition-all ease-[cubic-bezier(0.25,1,0.5,1)] w-[85vw] md:w-[65vw] lg:w-[45vw] pointer-events-none"
+                      style={{ ...getContentStyles(index), transitionDuration: styles.transitionDuration }}
+                    >
+                      {isVisible && (
+                        <div className="flex flex-col items-center w-full px-4 py-2">
+                          <div className="flex items-center gap-2 mb-3 md:mb-6 transition-transform group-hover:-translate-y-1">
+                            <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
+                            <span className={`text-[10px] lg:text-xs font-black tracking-[0.2em] uppercase ${diff === 0 ? 'text-orange-500' : 'text-white/80'}`}>
+                              {event.chapter}
+                            </span>
+                            <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
+                          </div>
+                          
+                          <h2 className={`font-black italic tracking-tighter leading-[0.9] uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                            {event.title}
+                          </h2>
+                          
+                          <div className="mt-4 md:mt-8 relative w-full max-w-[90%] md:max-w-[80%]">
+                            <p className={`text-zinc-200 font-medium italic px-4 py-2 md:py-4 bg-zinc-950/80 border-l-4 border-orange-600 backdrop-blur-md transition-opacity ${event.descSize} ${diff === 0 ? 'opacity-100' : 'opacity-0'}`}>
+                              {event.desc}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                      {isVisible && (
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[40vw] md:text-[30vw] lg:text-[25vw] font-black text-white/5 italic tracking-tighter select-none -z-10 mix-blend-overlay transition-all group-hover:text-white/10 group-hover:scale-105">
+                          {event.nodeId}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <style jsx="true">{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .mask-fade {
-            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        .mask-fade-y {
+          mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+          -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
         }
       `}</style>
     </div>
   );
 };
 
-export default YourNameSection;
+export default EventPage;

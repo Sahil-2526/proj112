@@ -10,7 +10,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative w-full h-screen overflow-hidden flex items-center justify-center"
+      className="relative w-full h-screen overflow-hidden flex items-center justify-center lg:mt-0"
     >
       
       {/* ------------------------------------------------------
