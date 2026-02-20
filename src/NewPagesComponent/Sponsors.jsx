@@ -1,299 +1,157 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// --- IMAGE IMPORTS ---
+import sbi from '../assets/sponsors/sbi.jpg';
+import babina from '../assets/sponsors/babina.png';
+import canara from '../assets/sponsors/canara.png';
+import codexp from '../assets/sponsors/codexp.png';
+import icici from '../assets/sponsors/icici.jpg';
+import indianExpress from '../assets/sponsors/indian-express.jpg';
+import mphc from '../assets/sponsors/mphc.jpg';
+import shija from '../assets/sponsors/shija.png';
+import unstop from '../assets/sponsors/unstop.png';
+// import balaji from '../assets/sponsors/balaji.png';
+// import supper from '../assets/sponsors/supper.png';
+// import d4 from '../assets/sponsors/d4.png';
+// import rishab from '../assets/sponsors/rishab.png';
+
+import notFound from "../assets/sponsors/not-found.png"
+
 gsap.registerPlugin(ScrollTrigger);
 
+// ===========================================================================
+// CONFIGURATION
+// ===========================================================================
 const SPONSOR_DATA = [
-  { 
-    id: 1, 
-    rank: 2, 
-    role: "GUARDIAN LEFT", 
-    name: "SHUEISHA", 
-    kanji: "弐", 
-    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop",
-    accent: "shadow-blue-500",
-    textAccent: "text-blue-400"
-  },
-  { 
-    id: 2, 
-    rank: 1, 
-    role: "THE EMPEROR", 
-    name: "BANDAI NAMCO", 
-    kanji: "壱", 
-    image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=800&auto=format&fit=crop",
-    accent: "shadow-yellow-500", 
-    textAccent: "text-yellow-400"
-  },
-  { 
-    id: 3, 
-    rank: 3, 
-    role: "GUARDIAN RIGHT", 
-    name: "TOEI ANIMATION", 
-    kanji: "参", 
-    image: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=800&auto=format&fit=crop",
-    accent: "shadow-red-500",
-    textAccent: "text-red-400"
-  },
+  { id: 1,  kanji: "壱", name: "SBI",       image: sbi,            link: "https://onlinesbi.sbi.bank.in/" },
+  { id: 2,  kanji: "弐", name: "BABINA",   image: babina,         link: "https://www.babinahospital.com/" },
+  { id: 3,  kanji: "参", name: "CANARA", image: canara,         link: "https://www.canarabank.bank.in/" },
+  { id: 4,  kanji: "四", name: "CODEX",     image: codexp,         link: "https://www.codexp.in/" },
+  { id: 5,  kanji: "五", name: "ICICI",    image: icici,          link: "https://www.icici.bank.in/" },
+  { id: 6,  kanji: "六", name: "INDIAN EXPRESS",        image: indianExpress,  link: "https://indianexpress.com/" },
+  { id: 7,  kanji: "七", name: "MPHC",          image: mphc,           link: "https://manipur.mygov.in/group/manipur-police-housing-corporation-limited-mphc-ltd/" },
+  { id: 8,  kanji: "八", name: "SHIJA",        image: shija,          link: "https://www.shijahospitals.com/" },
+  { id: 9,  kanji: "九", name: "UNSTOP",       image: unstop,         link: "https://unstop.com/" },
+  { id: 10, kanji: "十", name: "BALAJI",           image: notFound,       link:null },
+  { id: 11, kanji: "拾", name: "SUPPER",       image: notFound,       link:null },
+  { id: 12, kanji: "百", name: "D4",         image: notFound,       link:null },
+  { id: 13, kanji: "千", name: "RISHAB",         image: notFound,       link: null },
 ];
 
 const Sponsor = () => {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
-  const titleRef = useRef(null);
-  const mandalaRef = useRef(null);
-  const cardsRef = useRef([]);
-  
-  const [activeId, setActiveId] = useState(null);
 
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
-      // 1. Continuous Mandala Spin
-      gsap.to(mandalaRef.current, {
-        rotation: 360,
-        duration: 60,
-        repeat: -1,
-        ease: "linear"
-      });
+      
+      // 1. Title Entry
+      gsap.fromTo(".section-title",
+        { y: -100, opacity: 0, scale: 2 },
+        { y: 0, opacity: 1, scale: 1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: sectionRef.current, start: "top 80%" } }
+      );
 
-      let mm = gsap.matchMedia();
-
-      // DESKTOP: 3D Mouse Parallax & Entrance
-      mm.add("(min-width: 800px)", () => {
-        const handleMouseMove = (e) => {
-          const xPos = (e.clientX / window.innerWidth - 0.5) * 40;
-          const yPos = (e.clientY / window.innerHeight - 0.5) * 40;
-          
-          gsap.to(containerRef.current, {
-            rotateY: xPos,
-            rotateX: -yPos,
-            duration: 1,
-            ease: "power2.out"
-          });
-        };
-        window.addEventListener('mousemove', handleMouseMove);
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            toggleActions: "play none none reverse"
-          }
-        });
-
-        // Fixed Title animation
-        tl.fromTo(titleRef.current,
-          { y: -100, opacity: 0, letterSpacing: "50px" },
-          { y: 0, opacity: 1, letterSpacing: "0px", duration: 1.2, ease: "expo.out" }
-        );
-
-        const center = cardsRef.current[1];
-        const sides = [cardsRef.current[0], cardsRef.current[2]];
-
-        tl.fromTo(center,
-          { y: 800, opacity: 0, scale: 0.5, filter: "brightness(0)" },
-          { y: 0, opacity: 1, scale: 1, filter: "brightness(1)", duration: 1, ease: "circ.out" },
-          "-=0.5"
-        )
-        .fromTo(sides,
-          { y: 1000, opacity: 0, rotationY: (i) => i === 0 ? 90 : -90 }, 
-          { y: 0, opacity: 1, rotationY: 0, duration: 1.2, stagger: 0.2, ease: "power4.out" },
-          "-=0.8"
-        );
-
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-      });
-
-      // MOBILE: Simple Fade Up
-      mm.add("(max-width: 799px)", () => {
-        gsap.fromTo(titleRef.current,
-          { y: -50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, ease: "power2.out", 
-            scrollTrigger: { trigger: sectionRef.current, start: "top botom" }
-          }
-        );
-
-        gsap.fromTo(".sponsor-card",
-          { y: 100, opacity: 0 },
-          { 
-            y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power2.out",
-            scrollTrigger: { trigger: containerRef.current, start: "top 75%" }
-          }
-        );
+      // 2. Grid Items Stagger
+      ScrollTrigger.batch(".sponsor-card-item", {
+        onEnter: batch => gsap.fromTo(batch, 
+          { y: 100, opacity: 0, rotateX: 45 }, 
+          { y: 0, opacity: 1, rotateX: 0, stagger: 0.1, duration: 0.8, ease: "power3.out" }
+        ),
+        start: "top 90%"
       });
 
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
-  const handleCardClick = (id) => {
-    setActiveId(prev => prev === id ? null : id);
+  const handleCardClick = (link) => {
+    if (link) window.open(link, "_blank");
   };
 
   return (
     <section 
       ref={sectionRef} 
       id="sponsors" 
-      className="relative w-full min-h-screen md:h-[150vh] flex flex-col items-center justify-center overflow-hidden bg-[#050505]/30 perspective-2000 py-20 md:py-0"
+      className="relative w-full min-h-screen bg-[#0a0a0a]/30 overflow-hidden flex flex-col items-center py-20 md:py-32"
     >
       
-      {/* --- FIXED TITLE OVERLAY (Z-90) --- */}
-      {/* Set to fixed so it stays on screen, high z-index, pointer-events-none so it doesn't block clicks */}
-      <div 
-        ref={titleRef} 
-        className="absolute top-24 md:top-22 w-full z-[90] text-center px-4 pointer-events-none"
-      >
-        
-        {/* Solid Black Text with White Stroke to stand out against dark background */}
-        <h2 
-          className="font-bs text-6xl md:text-[8rem] font-black text-black uppercase tracking-tighter leading-none"
-          style={{ 
-            WebkitTextStroke: '2px rgba(255,255,255,0.5)', 
-            textShadow: '0px 0px 30px rgba(255,255,255,0.3)' 
-          }}
-        >
+      {/* --- BACKGROUND ELEMENTS --- */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent" />
+      <div className="absolute inset-0 z-0 opacity-15 pointer-events-none mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/2/20/Halftone_Gaussian_Blur.svg')] bg-cover" />
+
+      {/* --- TITLE --- */}
+      <div className="section-title relative z-20 text-center mb-20 pointer-events-none select-none">
+        <h2 className="text-6xl md:text-9xl font-black italic text-white uppercase tracking-tighter leading-none mix-blend-difference">
           SPONSORS
         </h2>
+        <div className="w-full h-2 bg-white mt-2 skew-x-[-20deg]" />
       </div>
 
-      {/* --- BACKGROUND --- */}
-      <div 
-        ref={mandalaRef}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] md:w-[150vh] md:h-[150vh] opacity-30 pointer-events-none z-0"
-      >
-       
-      </div>
-
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <div key={i} 
-               className="absolute w-2 h-3 md:w-3 md:h-4 bg-pink-300/40 rounded-[100%_0%_100%_0%] animate-[spin_5s_linear_infinite]"
-               style={{
-                 top: '-10%',
-                 left: `${Math.random() * 100}%`,
-                 animation: `fall ${5 + Math.random() * 5}s linear infinite, spin ${3 + Math.random() * 4}s linear infinite`,
-                 opacity: Math.random() * 0.7
-               }}
-          />
-        ))}
-        <style>{`
-          @keyframes fall {
-            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(120vh) translateX(50px); opacity: 0; }
-          }
-        `}</style>
-      </div>
-
-      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none mix-blend-screen bg-[url('https://upload.wikimedia.org/wikipedia/commons/2/20/Halftone_Gaussian_Blur.svg')] bg-cover animate-pulse" />
-
-
-      {/* --- CARDS CONTAINER --- */}
-      {/* Kept z-index low so cards scroll UNDER the fixed title */}
+      {/* --- GRID LAYOUT --- */}
       <div 
         ref={containerRef}
-        className="relative z-10 mt-32 md:mt-20 flex flex-col md:flex-row items-center md:items-end justify-center gap-8 md:gap-12 transform-style-3d will-change-transform pb-10"
+        className="relative z-10 w-full max-w-[1600px] px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 perspective-1000"
       >
-        
-        {SPONSOR_DATA.map((sponsor, index) => {
-          const isCenter = sponsor.rank === 1;
-          
-          const cardSize = isCenter 
-            ? "w-[85vw] h-[450px] md:w-[450px] md:h-[600px] z-30 order-first md:order-none md:mb-10" 
-            : "w-[85vw] h-[380px] md:w-[320px] md:h-[450px] z-20 opacity-90 hover:opacity-100 md:mb-0";
-
-          const rotateStyle = isCenter 
-            ? {} 
-            : { transform: `rotateY(${index === 0 ? '15deg' : '-15deg'})` };
-
-          return (
-            <div
-              key={sponsor.id}
-              ref={el => cardsRef.current[index] = el}
-              onClick={() => handleCardClick(sponsor.id)}
-              className={`sponsor-card group relative perspective-1000 transition-all duration-700 ease-out ${cardSize}
-                          ${activeId === sponsor.id ? 'active' : ''}`}
-              style={window.innerWidth > 800 ? rotateStyle : {}}
-            >
-              <div className={`relative w-full h-full bg-black/30 border-[1px] border-white/20 transition-all duration-500
-                               group-hover:border-white group-[.active]:border-white
-                               group-hover:scale-105 group-[.active]:scale-105
-                               group-hover:shadow-[0_0_50px_rgba(255,255,255,0.1)] group-[.active]:shadow-[0_0_50px_rgba(255,255,255,0.1)]
-                               ${isCenter ? 'group-hover:shadow-[0_0_80px_rgba(255,215,0,0.3)] group-[.active]:shadow-[0_0_80px_rgba(255,215,0,0.3)]' : ''}`}
-                   style={{
-                     clipPath: "polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%)"
-                   }}
-              >
-                
-                <div className="absolute inset-[2px] bg-[#0a0a0a] overflow-hidden"
-                     style={{
-                       clipPath: "polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%)"
-                     }}
-                >
-                  
-                  <div className="absolute inset-0 z-0">
-                    <img 
-                      src={sponsor.image} 
-                      alt={sponsor.name} 
-                      loading="lazy"
-                      className="w-full h-full object-cover opacity-40 grayscale contrast-150 transition-all duration-700 
-                                 group-hover:opacity-100 group-[.active]:opacity-100
-                                 group-hover:grayscale-0 group-[.active]:grayscale-0
-                                 group-hover:scale-110 group-[.active]:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px] opacity-20 pointer-events-none" />
-                  </div>
-
-                  <div className="absolute inset-0 z-10 p-5 flex flex-col justify-between">
-                    
-                    <div className="flex justify-between items-start">
-                      <div className={`text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-transparent opacity-50 transition-opacity duration-500
-                                       group-hover:opacity-100 group-[.active]:opacity-100`}>
-                        {sponsor.kanji}
-                      </div>
-                      
-                      <div className="w-10 h-10 border-2 border-white/30 rounded-full flex items-center justify-center animate-[spin_10s_linear_infinite] 
-                                      group-hover:border-white group-[.active]:border-white
-                                      group-hover:animate-[spin_2s_linear_infinite] group-[.active]:animate-[spin_2s_linear_infinite]">
-                         <div className="w-6 h-6 border border-white/50 rounded-sm rotate-45" />
-                      </div>
-                    </div>
-
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300
-                                    group-hover:opacity-0 group-[.active]:opacity-0">
-                       <div className="border border-white/20 px-3 py-1 text-[9px] tracking-[0.4em] text-white/50 uppercase backdrop-blur-sm">
-                         System Locked
-                       </div>
-                    </div>
-
-                    <div className="relative">
-                      <div className={`h-1 w-10 ${sponsor.textAccent.replace('text', 'bg')} mb-3 transition-all duration-500 
-                                       group-hover:w-full group-[.active]:w-full`} />
-                      <p className="text-[10px] font-mono text-gray-400 tracking-widest uppercase mb-1">
-                        {sponsor.role}
-                      </p>
-                      <h3 className="text-2xl md:text-3xl font-black text-white uppercase leading-none italic mix-blend-difference">
-                        {sponsor.name}
-                      </h3>
-                    </div>
-
-                  </div>
-
-                  <div className={`absolute inset-0 z-20 pointer-events-none opacity-0 transition-opacity duration-500 mix-blend-overlay bg-gradient-to-t from-${sponsor.accent.replace('shadow-', '')}/50 to-transparent
-                                   group-hover:opacity-100 group-[.active]:opacity-100`} />
-                  
-                </div>
-              </div>
-              
-              <div className="absolute -bottom-8 left-4 right-4 h-3 bg-black/50 blur-lg rounded-[100%] transition-all duration-500 hidden md:block
-                              group-hover:bg-white/20" />
-
+        {SPONSOR_DATA.map((sponsor) => (
+          <div 
+            key={sponsor.id}
+            onClick={() => handleCardClick(sponsor.link)}
+            className="sponsor-card-item group relative h-[350px] w-full cursor-pointer bg-black/40 border border-white/20 transition-all duration-300 hover:border-white hover:z-20 hover:-translate-y-2"
+            style={{ clipPath: "polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%)" }}
+          >
+            
+            {/* 1. Image Layer */}
+            <div className="absolute inset-0 overflow-hidden flex items-center justify-center bg-black/20">
+               {/* UPDATED IMAGE STYLING:
+                  - object-contain: Ensures the whole logo is visible (no cropping).
+                  - p-8: Adds padding so the logo has breathing room.
+               */}
+               <img 
+                 src={sponsor.image} 
+                 alt={sponsor.name}
+                 className="w-full h-full object-contain p-8 opacity-60 grayscale transition-all duration-500 
+                            group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110"
+               />
+               
+               {/* Scanline Effect */}
+               <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.8)_50%)] bg-[length:100%_4px] opacity-40 pointer-events-none group-hover:opacity-10" />
             </div>
-          );
-        })}
 
+            {/* 2. Content Overlay */}
+            <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 pointer-events-none">
+                
+                {/* Header: Kanji & Badge */}
+                <div className="flex justify-between items-start">
+                    <span className="text-4xl font-black text-white/20 group-hover:text-white transition-colors duration-300">
+                        {sponsor.kanji}
+                    </span>
+                    <div className="border border-white/30 px-2 py-1 bg-black/50 backdrop-blur-md">
+                        <span className="text-[8px] font-mono text-white/70 uppercase tracking-widest group-hover:text-white group-hover:animate-pulse">
+                            Sys.Locked
+                        </span>
+                    </div>
+                </div>
+
+                {/* Footer: Name Only (Role Removed) */}
+                <div className="relative">
+                    {/* Decorative Line */}
+                    <div className="w-8 h-1 bg-white/50 mb-2 transition-all duration-300 group-hover:w-full group-hover:bg-white" />
+                    
+                    <h3 className="text-3xl font-black italic text-white uppercase leading-none tracking-tight mix-blend-difference group-hover:translate-x-2 transition-transform duration-300">
+                        {sponsor.name}
+                    </h3>
+                </div>
+            </div>
+
+            {/* 3. Hover Flash (White Overlay) */}
+            <div className="absolute inset-0 z-30 bg-white translate-y-full transition-transform duration-300 ease-out mix-blend-overlay group-hover:translate-y-0 pointer-events-none opacity-20" />
+
+          </div>
+        ))}
       </div>
+
     </section>
   );
 };
