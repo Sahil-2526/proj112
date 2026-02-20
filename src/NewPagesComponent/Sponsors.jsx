@@ -63,7 +63,7 @@ const Sponsor = () => {
       });
 
     }, sectionRef);
-    return () => ctx.revert();
+    return () => ctx.revert(); 
   }, []);
 
   const handleCardClick = (link) => {
