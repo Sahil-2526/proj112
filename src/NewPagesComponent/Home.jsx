@@ -76,7 +76,7 @@ const Home = () => {
         </div>
 
         {/* --- 2. MAIN TITLE --- */}
-        <h1 className="mission-data text-4xl md:text-6xl lg:text-6xl font-black italic tracking-tighter text-black leading-[0.85] mix-blend-multiply">
+        <h1 className="mission-data text-4xl md:text-6xl lg:text-6xl font-black  tracking-tighter text-black leading-[0.85] mix-blend-multiply">
           PROJECT <br/>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-red-600">AHOUBA</span>
         </h1>

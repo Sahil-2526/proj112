@@ -12,12 +12,7 @@ import indianExpress from '../assets/sponsors/indian-express.jpg';
 import mphc from '../assets/sponsors/mphc.jpg';
 import shija from '../assets/sponsors/shija.png';
 import unstop from '../assets/sponsors/unstop.png';
-// import balaji from '../assets/sponsors/balaji.png';
-// import supper from '../assets/sponsors/supper.png';
-// import d4 from '../assets/sponsors/d4.png';
-// import rishab from '../assets/sponsors/rishab.png';
-
-import notFound from "../assets/sponsors/not-found.png"
+import notFound from "../assets/sponsors/not-found.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,18 +20,18 @@ gsap.registerPlugin(ScrollTrigger);
 // CONFIGURATION
 // ===========================================================================
 const SPONSOR_DATA = [
-  { id: 1,  kanji: "壱", name: "SBI",       image: sbi,            link: "https://onlinesbi.sbi.bank.in/" },
-  { id: 2,  kanji: "弐", name: "BABINA",   image: babina,         link: "https://www.babinahospital.com/" },
-  { id: 3,  kanji: "参", name: "CANARA", image: canara,         link: "https://www.canarabank.bank.in/" },
-  { id: 4,  kanji: "四", name: "CODEX",     image: codexp,         link: "https://www.codexp.in/" },
-  { id: 5,  kanji: "五", name: "ICICI",    image: icici,          link: "https://www.icici.bank.in/" },
-  { id: 6,  kanji: "六", name: "INDIAN EXPRESS",        image: indianExpress,  link: "https://indianexpress.com/" },
-  { id: 7,  kanji: "七", name: "MPHC",          image: mphc,           link: "https://manipur.mygov.in/group/manipur-police-housing-corporation-limited-mphc-ltd/" },
-  { id: 8,  kanji: "八", name: "SHIJA",        image: shija,          link: "https://www.shijahospitals.com/" },
-  { id: 9,  kanji: "九", name: "UNSTOP",       image: unstop,         link: "https://unstop.com/" },
-  { id: 10, kanji: "十", name: "BALAJI",           image: notFound,       link:null },
-  { id: 11, kanji: "拾", name: "SUPPER",       image: notFound,       link:null },
-  { id: 12, kanji: "百", name: "D4",         image: notFound,       link:null },
+  { id: 1,  kanji: "壱", name: "SBI",            image: sbi,            link: "https://onlinesbi.sbi.bank.in/" },
+  { id: 2,  kanji: "弐", name: "BABINA",         image: babina,         link: "https://www.babinahospital.com/" },
+  { id: 3,  kanji: "参", name: "CANARA",         image: canara,         link: "https://www.canarabank.bank.in/" },
+  { id: 4,  kanji: "四", name: "CODEX",          image: codexp,         link: "https://www.codexp.in/" },
+  { id: 5,  kanji: "五", name: "ICICI",          image: icici,          link: "https://www.icici.bank.in/" },
+  { id: 6,  kanji: "六", name: "INDIAN EXPRESS", image: indianExpress,  link: "https://indianexpress.com/" },
+  { id: 7,  kanji: "七", name: "MPHC",           image: mphc,           link: "https://manipur.mygov.in/group/manipur-police-housing-corporation-limited-mphc-ltd/" },
+  { id: 8,  kanji: "八", name: "SHIJA",          image: shija,          link: "https://www.shijahospitals.com/" },
+  { id: 9,  kanji: "九", name: "UNSTOP",         image: unstop,         link: "https://unstop.com/" },
+  { id: 10, kanji: "十", name: "BALAJI",         image: notFound,       link: null },
+  { id: 11, kanji: "拾", name: "SUPPER",         image: notFound,       link: null },
+  { id: 12, kanji: "百", name: "D4",             image: notFound,       link: null },
   { id: 13, kanji: "千", name: "RISHAB",         image: notFound,       link: null },
 ];
 
@@ -63,7 +58,7 @@ const Sponsor = () => {
       });
 
     }, sectionRef);
-    return () => ctx.revert(); 
+    return () => ctx.revert();
   }, []);
 
   const handleCardClick = (link) => {
@@ -104,18 +99,12 @@ const Sponsor = () => {
             
             {/* 1. Image Layer */}
             <div className="absolute inset-0 overflow-hidden flex items-center justify-center bg-black/20">
-               {/* UPDATED IMAGE STYLING:
-                  - object-contain: Ensures the whole logo is visible (no cropping).
-                  - p-8: Adds padding so the logo has breathing room.
-               */}
                <img 
                  src={sponsor.image} 
                  alt={sponsor.name}
                  className="w-full h-full object-contain p-8 opacity-60 grayscale transition-all duration-500 
                             group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110"
                />
-               
-               {/* Scanline Effect */}
                <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.8)_50%)] bg-[length:100%_4px] opacity-40 pointer-events-none group-hover:opacity-10" />
             </div>
 
@@ -127,25 +116,32 @@ const Sponsor = () => {
                     <span className="text-4xl font-black text-white/20 group-hover:text-white transition-colors duration-300">
                         {sponsor.kanji}
                     </span>
-                    <div className="border border-white/30 px-2 py-1 bg-black/50 backdrop-blur-md">
-                        <span className="text-[8px] font-mono text-white/70 uppercase tracking-widest group-hover:text-white group-hover:animate-pulse">
-                            Sys.Locked
-                        </span>
+                    
+                    {/* UPDATED BADGE: Changes color and text on hover */}
+                    <div className="border border-white/30 px-2 py-1 bg-black/50 backdrop-blur-md transition-colors duration-300 group-hover:border-green-400 group-hover:bg-green-900/30">
+                        <div className="relative overflow-hidden h-[10px] w-[60px] flex items-center justify-center">
+                            {/* LOCKED STATE */}
+                            <span className="absolute text-[8px] font-mono text-white/70 uppercase tracking-widest transition-transform duration-300 group-hover:-translate-y-full">
+                                Sys.Locked
+                            </span>
+                            {/* UNLOCKED STATE */}
+                            <span className="absolute text-[8px] font-mono text-green-400 font-bold uppercase tracking-widest translate-y-full transition-transform duration-300 group-hover:translate-y-0 group-hover:drop-shadow-[0_0_5px_rgba(74,222,128,0.8)]">
+                                Sys.Unlckd
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                {/* Footer: Name Only (Role Removed) */}
+                {/* Footer: Name Only */}
                 <div className="relative">
-                    {/* Decorative Line */}
-                    <div className="w-8 h-1 bg-white/50 mb-2 transition-all duration-300 group-hover:w-full group-hover:bg-white" />
-                    
+                    <div className="w-8 h-1 bg-white/50 mb-2 transition-all duration-300 group-hover:w-full group-hover:bg-green-400 group-hover:shadow-[0_0_10px_rgba(74,222,128,0.5)]" />
                     <h3 className="text-3xl font-black italic text-white uppercase leading-none tracking-tight mix-blend-difference group-hover:translate-x-2 transition-transform duration-300">
                         {sponsor.name}
                     </h3>
                 </div>
             </div>
 
-            {/* 3. Hover Flash (White Overlay) */}
+            {/* 3. Hover Flash */}
             <div className="absolute inset-0 z-30 bg-white translate-y-full transition-transform duration-300 ease-out mix-blend-overlay group-hover:translate-y-0 pointer-events-none opacity-20" />
 
           </div>
