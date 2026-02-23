@@ -1,41 +1,47 @@
-import React, { useState, useEffect, useRef, useMemo, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 
 // ==========================================
-// 1. FLEXIBLE EVENT DATA (26 Unique Events)
+// 1. ANIME-THEMED EVENT DATA (26 Events)
 // ==========================================
 const EVENT_DATA = [
-  { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE PROGRAMMING", desc: "Test your algorithmic prowess in a high-stakes race against the clock.", bgImg: "https://picsum.photos/seed/cp1/1200/800" },
-  { id: 1, nodeId: "02", chapter: "EVENT 02", title: "TECH ART", desc: "Where creativity meets circuitry. Design visual masterpieces using code and hardware.", bgImg: "https://picsum.photos/seed/ta2/1200/800" },
-  { id: 2, nodeId: "03", chapter: "EVENT 03", title: "HACKATHON [OFFLINE]", desc: "24-48 hours of intense building, coffee, and innovation in a physical workspace.", bgImg: "https://picsum.photos/seed/ho3/1200/800" },
-  { id: 3, nodeId: "04", chapter: "EVENT 04", title: "HACKATHON [ONLINE]", desc: "Global collaboration from your own desk. Build the future of software and web.", bgImg: "https://picsum.photos/seed/hon4/1200/800" },
-  { id: 4, nodeId: "05", chapter: "EVENT 05", title: "CODE-HUNT", desc: "Solve riddles hidden within source code to find the ultimate treasure.", bgImg: "https://picsum.photos/seed/ch5/1200/800" },
-  { id: 5, nodeId: "06", chapter: "EVENT 06", title: "CTF (CAPTURE THE FLAG)", desc: "Navigate through vulnerabilities and secure the system in this cybersecurity challenge.", bgImg: "https://picsum.photos/seed/ctf6/1200/800" },
-  { id: 6, nodeId: "07", chapter: "EVENT 07", title: "TYPING TEST", desc: "Speed and accuracy are your only weapons. Reach the highest WPM to win.", bgImg: "https://picsum.photos/seed/tt7/1200/800" },
-  { id: 7, nodeId: "08", chapter: "EVENT 08", title: "AUDIO EDITING", desc: "Master the waves. Create immersive soundscapes and crystal clear mixes.", bgImg: "https://picsum.photos/seed/ae8/1200/800" },
-  { id: 8, nodeId: "09", chapter: "EVENT 09", title: "VIDEO EDITING", desc: "Stitch reality together. Tell a story through motion, cuts, and color grading.", bgImg: "https://picsum.photos/seed/ve9/1200/800" },
-  { id: 9, nodeId: "10", chapter: "EVENT 10", title: "UI/UX DESIGN", desc: "Craft seamless user journeys and beautiful interfaces that define the digital age.", bgImg: "https://picsum.photos/seed/ui10/1200/800" },
-  { id: 10, nodeId: "11", chapter: "EVENT 11", title: "APP DEVELOPMENT", desc: "Build functional mobile solutions that solve real-world problems in real time.", bgImg: "https://picsum.photos/seed/ad11/1200/800" },
-  { id: 11, nodeId: "12", chapter: "EVENT 12", title: "3-D DESIGN", desc: "Model three-dimensional worlds and characters from a blank digital canvas.", bgImg: "https://picsum.photos/seed/3d12/1200/800" },
-  { id: 12, nodeId: "13", chapter: "EVENT 13", title: "VALORANT [ONLINE]", desc: "Tactical precision meets supernatural abilities.Secure the website with your team.", bgImg: "https://picsum.photos/seed/val13/1200/800" },
-  { id: 13, nodeId: "14", chapter: "EVENT 14", title: "BGMI [ONLINE]", desc: "Drop into the battlegrounds and be the last squad standing in this tactical shooter.", bgImg: "https://picsum.photos/seed/bgmi14/1200/800" },
-  { id: 14, nodeId: "15", chapter: "EVENT 15", title: "FREE FIRE [ONLINE]", desc: "Fast-paced survival. Outwit and outgun your opponents in the ultimate showdown.", bgImg: "https://picsum.photos/seed/ff15/1200/800" },
-  { id: 15, nodeId: "16", chapter: "EVENT 16", title: "CHESS [ON-SITE]", desc: "The ultimate game of strategy. Outmaneuver the grandmasters in physical combat.", bgImg: "https://picsum.photos/seed/ch16/1200/800" },
-  { id: 16, nodeId: "17", chapter: "EVENT 17", title: "GAME-Y [ON-SITE]", desc: "A mystery gaming challenge designed to test your reflexes across multiple genres.", bgImg: "https://picsum.photos/seed/gy17/1200/800" },
-  { id: 17, nodeId: "18", chapter: "EVENT 18", title: "ARCADE", desc: "Relive the classics. High scores and flashing lights await the arcade king.", bgImg: "https://picsum.photos/seed/arc18/1200/800" },
-  { id: 18, nodeId: "19", chapter: "EVENT 19", title: "ROBOWAR", desc: "Sparks will fly. Metal-on-metal destruction in the ultimate bot arena.", bgImg: "https://picsum.photos/seed/rw19/1200/800" },
-  { id: 19, nodeId: "20", chapter: "EVENT 20", title: "LINE FOLLOWER", desc: "Precision engineering. Program your bot to navigate the path with zero error.", bgImg: "https://picsum.photos/seed/lf20/1200/800" },
-  { id: 20, nodeId: "21", chapter: "EVENT 21", title: "ROBO RACE", desc: "Built for speed. Drag race your robotic creations to the finish line.", bgImg: "https://picsum.photos/seed/rr21/1200/800" },
-  { id: 21, nodeId: "22", chapter: "EVENT 22", title: "CIRCUIT DESIGN", desc: "Logic gates and electron flows. Bridge the gap between components.", bgImg: "https://picsum.photos/seed/cd22/1200/800" },
-  { id: 22, nodeId: "23", chapter: "EVENT 23", title: "PCB DESIGN", desc: "The architecture of hardware. Lay out the traces that power modern devices.", bgImg: "https://picsum.photos/seed/pcb23/1200/800" },
-  { id: 23, nodeId: "24", chapter: "EVENT 24", title: "DRONE RACE", desc: "Aero-dynamic dominance. Navigate the air gates at blistering speeds.", bgImg: "https://picsum.photos/seed/dr24/1200/800" },
-  { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SUMO FIGHT", desc: "Pure power. Push the opponent out of the ring using clever weight distribution.", bgImg: "https://picsum.photos/seed/sf25/1200/800" },
-  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SCRAP TECH", desc: "Innovation from waste. Build functional tech using only recycled materials.", bgImg: "https://picsum.photos/seed/st26/1200/800" }
+  // --- CODING & TECH ---
+  { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE PROGRAMMING", desc: "Test your algorithmic prowess in a high-stakes race against the clock.", bgImg: "https://images4.alphacoders.com/206/206489.jpg" }, // Serial Experiments Lain (Code/Wires)
+  { id: 1, nodeId: "02", chapter: "EVENT 02", title: "TECH ART", desc: "Where creativity meets circuitry. Design visual masterpieces using code and hardware.", bgImg: "https://images3.alphacoders.com/813/813083.jpg" }, // Shelter (Virtual Art)
+  { id: 2, nodeId: "03", chapter: "EVENT 03", title: "HACKATHON [OFFLINE]", desc: "24-48 hours of intense building, coffee, and innovation in a physical workspace.", bgImg: "https://images5.alphacoders.com/694/694247.png" }, // New Game! (Office Dev)
+  { id: 3, nodeId: "04", chapter: "EVENT 04", title: "HACKATHON [ONLINE]", desc: "Global collaboration from your own desk. Build the future of software and web.", bgImg: "https://images2.alphacoders.com/712/712032.jpg" }, // Summer Wars (Cyber World)
+  { id: 4, nodeId: "05", chapter: "EVENT 05", title: "CODE-HUNT", desc: "Solve riddles hidden within source code to find the ultimate treasure.", bgImg: "https://images.alphacoders.com/229/229683.jpg" }, // Steins;Gate (Computer Lab)
+  { id: 5, nodeId: "06", chapter: "EVENT 06", title: "CTF (CAPTURE THE FLAG)", desc: "Navigate through vulnerabilities and secure the system in this cybersecurity challenge.", bgImg: "https://images.alphacoders.com/197/197828.jpg" }, // Ghost in the Shell (Hacking)
+  
+  // --- CREATIVE ---
+  { id: 6, nodeId: "07", chapter: "EVENT 07", title: "TYPING TEST", desc: "Speed and accuracy are your only weapons. Reach the highest WPM to win.", bgImg: "https://images5.alphacoders.com/906/906316.jpg" }, // Violet Evergarden (Typewriter)
+  { id: 7, nodeId: "08", chapter: "EVENT 08", title: "AUDIO EDITING", desc: "Master the waves. Create immersive soundscapes and crystal clear mixes.", bgImg: "https://images.alphacoders.com/832/83283.jpg" }, // K-On! (Music/Gear)
+  { id: 8, nodeId: "09", chapter: "EVENT 09", title: "VIDEO EDITING", desc: "Stitch reality together. Tell a story through motion, cuts, and color grading.", bgImg: "https://images8.alphacoders.com/106/1066497.jpg" }, // Eizouken (Animation/Film)
+  { id: 9, nodeId: "10", chapter: "EVENT 10", title: "UI/UX DESIGN", desc: "Craft seamless user journeys and beautiful interfaces that define the digital age.", bgImg: "https://images8.alphacoders.com/545/545909.jpg" }, // SAO (HUD Interface)
+  { id: 10, nodeId: "11", chapter: "EVENT 11", title: "APP DEVELOPMENT", desc: "Build functional mobile solutions that solve real-world problems in real time.", bgImg: "https://images2.alphacoders.com/555/55556.jpg" }, // Eden of the East (Phone/UI)
+  { id: 11, nodeId: "12", chapter: "EVENT 12", title: "3-D DESIGN", desc: "Model three-dimensional worlds and characters from a blank digital canvas.", bgImg: "https://images5.alphacoders.com/335/335899.jpg" }, // Evangelion (Geofront/Structures)
+  
+  // --- GAMING ---
+  { id: 12, nodeId: "13", chapter: "EVENT 13", title: "VALORANT [ONLINE]", desc: "Tactical precision meets supernatural abilities. Secure the website with your team.", bgImg: "https://images6.alphacoders.com/124/1249764.jpg" }, // Lycoris Recoil (Guns/Action)
+  { id: 13, nodeId: "14", chapter: "EVENT 14", title: "BGMI [ONLINE]", desc: "Drop into the battlegrounds and be the last squad standing in this tactical shooter.", bgImg: "https://images.alphacoders.com/516/516662.jpg" }, // SAO GGO (Sniper)
+  { id: 14, nodeId: "15", chapter: "EVENT 15", title: "FREE FIRE [ONLINE]", desc: "Fast-paced survival. Outwit and outgun your opponents in the ultimate showdown.", bgImg: "https://images.alphacoders.com/228/228543.jpg" }, // Black Lagoon (Dual Wield)
+  { id: 15, nodeId: "16", chapter: "EVENT 16", title: "CHESS [ON-SITE]", desc: "The ultimate game of strategy. Outmaneuver the grandmasters in physical combat.", bgImg: "https://images3.alphacoders.com/549/549929.jpg" }, // No Game No Life (Chess Piece)
+  { id: 16, nodeId: "17", chapter: "EVENT 17", title: "GAME-Y [ON-SITE]", desc: "A mystery gaming challenge designed to test your reflexes across multiple genres.", bgImg: "https://images6.alphacoders.com/861/861596.jpg" }, // Kakegurui (Gambling/Intensity)
+  { id: 17, nodeId: "18", chapter: "EVENT 18", title: "ARCADE", desc: "Relive the classics. High scores and flashing lights await the arcade king.", bgImg: "https://images.alphacoders.com/985/985149.png" }, // High Score Girl (Retro Cab)
+  
+  // --- ROBOTICS & HARDWARE ---
+  { id: 18, nodeId: "19", chapter: "EVENT 19", title: "ROBOWAR", desc: "Sparks will fly. Metal-on-metal destruction in the ultimate bot arena.", bgImg: "https://images.alphacoders.com/604/604770.jpg" }, // Gurren Lagann (Mecha Drill)
+  { id: 19, nodeId: "20", chapter: "EVENT 20", title: "LINE FOLLOWER", desc: "Precision engineering. Program your bot to navigate the path with zero error.", bgImg: "https://images5.alphacoders.com/434/434604.jpg" }, // Robotics;Notes (Small Robot)
+  { id: 20, nodeId: "21", chapter: "EVENT 21", title: "ROBO RACE", desc: "Built for speed. Drag race your robotic creations to the finish line.", bgImg: "https://images8.alphacoders.com/476/476698.jpg" }, // Redline (Speed/Racing)
+  { id: 21, nodeId: "22", chapter: "EVENT 22", title: "CIRCUIT DESIGN", desc: "Logic gates and electron flows. Bridge the gap between components.", bgImg: "https://images7.alphacoders.com/105/1059424.jpg" }, // Dr. Stone (Lightbulb/Science)
+  { id: 22, nodeId: "23", chapter: "EVENT 23", title: "PCB DESIGN", desc: "The architecture of hardware. Lay out the traces that power modern devices.", bgImg: "https://images3.alphacoders.com/211/211925.jpg" }, // Lain (Hardware/Chips)
+  { id: 23, nodeId: "24", chapter: "EVENT 24", title: "DRONE RACE", desc: "Aero-dynamic dominance. Navigate the air gates at blistering speeds.", bgImg: "https://images5.alphacoders.com/105/1053787.jpg" }, // Weathering With You (Sky/Clouds)
+  { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SUMO FIGHT", desc: "Pure power. Push the opponent out of the ring using clever weight distribution.", bgImg: "https://images.alphacoders.com/956/956461.jpg" }, // Hinomaru Sumo (Impact)
+  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SCRAP TECH", desc: "Innovation from waste. Build functional tech using only recycled materials.", bgImg: "https://images6.alphacoders.com/913/913251.jpg" }  // Megalo Box (Junk Gear)
 ].map(event => ({
-    ...event,
-    // Universal responsive sizes to handle long titles and descriptions
-    titleSize: "text-3xl md:text-5xl lg:text-7xl",
-    descSize: "text-[11px] md:text-sm lg:text-base"
+  ...event,
+  titleSize: "text-3xl md:text-5xl lg:text-7xl",
+  descSize: "text-[11px] md:text-sm lg:text-base"
 }));
 
 const EventPage = () => {

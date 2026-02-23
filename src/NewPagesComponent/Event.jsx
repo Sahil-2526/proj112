@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gintoki from "../assets/gintoki.webp";
+import cosplay from "../assets/events/cosplay.png"
 
 // --- REGISTER GSAP ---
 gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +40,7 @@ const EVENTS_DATA = [
     title: "COSPLAY",
     tags: ["CHARM", "GLAMOUR"],
     color: "bg-yellow-500",
-    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop"
+    image: cosplay
   }
 ];
 

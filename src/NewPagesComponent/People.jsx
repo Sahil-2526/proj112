@@ -2,14 +2,15 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // 1. Added for navigation
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import notFound from "../assets/sponsors/not-found.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PEOPLE_DATA = [
-  { id: 1, kanji: "壱", name: "CHEIF GUEST", role: "Mr. X", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" },
-  { id: 2, kanji: "弐", name: "DIRECTOR", role: "You know, i don't have to mention", image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=800&auto=format&fit=crop" },
-  { id: 3, kanji: "参", name: "REGISTRAR", role: "Don't have enough words to describe", image: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=800&auto=format&fit=crop" },
-  { id: 4, kanji: "四", name: "STUDENT AFFAIRS", role: "Never heard of them", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" }
+  { id: 1, kanji: "壱", name: "CHEIF GUEST", role: "Mr. X", image: notFound },
+  { id: 2, kanji: "弐", name: "DIRECTOR", role: "Prof. Krishnan Baskar", image: notFound },
+  { id: 3, kanji: "参", name: "REGISTRAR", role: "Dr Nongmeikapam Kishorjit Singh", image: notFound },
+  { id: 4, kanji: "四", name: "STUDENT AFFAIRS", role: "Dr. Akoijam Malemnganbi", image: notFound }
 ];
 
 const People = () => {
@@ -133,7 +134,7 @@ const People = () => {
               <div className="h-[25%] relative bg-white flex flex-col justify-center px-4 overflow-hidden">
                 <div className="absolute inset-0 bg-black transform translate-y-full transition-transform duration-300 group-hover:translate-y-0" />
                 <div className="relative z-10 transition-colors duration-300 group-hover:text-white">
-                  <h3 className="font-black text-xl md:text-2xl uppercase leading-none tracking-tighter truncate">
+                  <h3 className="font-black text-xl uppercase leading-none tracking-tighter truncate">
                     {person.name}
                   </h3>
                   <div className="flex items-center gap-2 mt-1">
