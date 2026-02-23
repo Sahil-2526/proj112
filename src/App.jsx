@@ -12,7 +12,8 @@ import {
   Route,
   useLocation,
   useNavigate,
-} from "react-router-dom"; // Added useNavigate
+  Navigate,
+} from "react-router-dom";
 import { gsap } from "gsap";
 
 // Main Landing Sections
@@ -21,18 +22,23 @@ import Gatekeeper from "./NewPagesComponent/Gatekeeper.jsx";
 import MangaMenu from "./NewPagesComponent/Menu.jsx";
 import Home from "./NewPagesComponent/Home.jsx";
 import Footer from "./NewPagesComponent/Footer.jsx";
+import Timeline from "./NewPagesComponent/Timeline.jsx";
 
 // Separate Pages
 import EventPage from "./OtherPages/EventPage.jsx";
+
+import NotFound from "./NewPagesComponent/NotFound.jsx";
+
+import CustomCursor from "./NewPagesComponent/CustomCursor.jsx";
 
 // Lazy Load for performance
 const ComingSoon = React.lazy(
   () => import("./NewPagesComponent/Comingsoon.jsx"),
 );
 
-// Lazy Load local sections
 const About = React.lazy(() => import("./NewPagesComponent/About.jsx"));
 const Event = React.lazy(() => import("./NewPagesComponent/Event.jsx"));
+const TimelinePage = React.lazy(() => import("./NewPagesComponent/Timeline.jsx"));
 const People = React.lazy(() => import("./NewPagesComponent/People.jsx"));
 const Sponsors = React.lazy(() => import("./NewPagesComponent/Sponsors.jsx"));
 
@@ -49,7 +55,7 @@ const MainLanding = ({
   mainContentRef,
 }) => {
   const location = useLocation();
-  const navigate = useNavigate(); // Hook for navigation
+  const navigate = useNavigate();
 
   useLayoutEffect(() => {
     if (!gatePassed) return;
@@ -94,10 +100,8 @@ const MainLanding = ({
   // Intercept the Gatekeeper selection
   const handleGateChoice = (mode) => {
     if (mode === "3d") {
-      // Redirect to Coming Soon page instead of external link
       navigate("/ComingSoon");
     } else {
-      // Proceed to Main Site (2D)
       handleSelect(mode);
     }
   };
@@ -147,12 +151,20 @@ const MainLanding = ({
             <About />
           </section>
 
-          {/* EVENT SECTION - Adjusted margin for better mobile gap */}
+          {/* EVENT SECTION */}
           <section
             id="event"
             className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
           >
             <Event />
+
+          <section
+            id="timeline"
+            className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
+          >
+            <TimelinePage />
+          </section>
+
           </section>
 
           {/* PEOPLE SECTION */}
@@ -183,7 +195,6 @@ function App() {
   const [imageLoaded, setImageLoaded] = useState(false);
   const mainContentRef = useRef(null);
 
-  // State handler for '2d' entrance (3d is handled by MainLanding router now)
   const handleSelect = useCallback((mode) => {
     if (mode === "2d") {
       setGatePassed(true);
@@ -192,7 +203,7 @@ function App() {
 
   return (
     <Router>
-      {/* Persistence: Menu stays active across all routes */}
+      <CustomCursor />
       <MangaMenu />
       <Routes>
         <Route
@@ -208,10 +219,32 @@ function App() {
           }
         />
 
-        {/* EVENT SUB-PAGE */}
+        {/* MAIN EVENT PAGE */}
         <Route path="/EventPage" element={<EventPage />} />
 
-        {/* COMING SOON REDIRECTS (Workshop, Merch, 3d-redirect, etc.) */}
+        {/* MISSING: INDIVIDUAL EVENT ROUTES */}
+        {/* These links are generated in EventPage.jsx. We redirect them to ComingSoon for now. */}
+        <Route
+          path="/events/:eventId"
+          element={
+            <Suspense fallback={<div className="bg-black h-screen" />}>
+              <ComingSoon />
+            </Suspense>
+          }
+        />
+
+        {/* MISSING: PEOPLE PAGE ROUTE */}
+        {/* Linked from the 'Explore More' button in People.jsx */}
+        <Route
+          path="/PeoplePage"
+          element={
+            <Suspense fallback={<div className="bg-black h-screen" />}>
+              <ComingSoon />
+            </Suspense>
+          }
+        />
+
+        {/* COMING SOON PAGE */}
         <Route
           path="/ComingSoon"
           element={
@@ -226,6 +259,9 @@ function App() {
             </Suspense>
           }
         />
+
+        {/* FALLBACK: REDIRECT UNKNOWN ROUTES TO HOME */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

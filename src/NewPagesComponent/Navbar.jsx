@@ -7,19 +7,20 @@ const Navbar = () => {
   const brandingRef = useRef(null);
   const [activeSection, setActiveSection] = useState('home');
 
-  const navItems = useMemo(() => [
-    { label: 'HOME', id: 'home' },
-    { label: 'ABOUT', id: 'about' },
-    { label: 'EVENT', id: 'event' },
-    { label: 'PEOPLE', id: 'people' }
-  ], []);
+const navItems = useMemo(() => [
+  { label: 'HOME', id: 'home' },
+  { label: 'ABOUT', id: 'about' },
+  { label: 'EVENT', id: 'event' },
+  { label: 'TIMELINE', id: 'timeline' }, // Add here
+  { label: 'PEOPLE', id: 'people' }
+], []);
 
   useEffect(() => {
     let ticking = false; 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const sections = ['home', 'about', 'event', 'people', 'sponsors'];
+          const sections = ['home', 'about', 'event', 'timeline', 'people', 'sponsors'];
           const scrollPosition = window.scrollY + window.innerHeight / 3; 
 
           for (const section of sections) {
