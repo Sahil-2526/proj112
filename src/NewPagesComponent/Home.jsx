@@ -1,25 +1,25 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { useNavigate } from 'react-router-dom';
 
-// 1. Import all 3 SVGs
+// Import SVGs
 import LaptopBg from '../assets/hero_section.svg?react';
 import TabletBg from '../assets/tablet_hero_section.svg?react';
 import PhoneBg from '../assets/phone_hero_section.svg?react';
 
 const Home = () => {
   const containerRef = useRef(null);
+  const navigate = useNavigate();
 
-  // 2. Entrance Animation: "Mission Briefing" Style
+  // --- Animation Setup ---
   useLayoutEffect(() => {
     let ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.2 });
 
-      // Slide in elements with a heavy "slam" feel
       tl.fromTo(".mission-data", 
         { y: 30, opacity: 0, filter: "blur(5px)" },
         { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, stagger: 0.1, ease: "power4.out" }
       )
-      // Stamp the "Classified" mark
       .fromTo(".stamp-seal", 
         { scale: 2, opacity: 0, rotation: 45 },
         { scale: 1, opacity: 0.8, rotation: -12, duration: 0.4, ease: "elastic.out(1, 0.5)" },
@@ -30,7 +30,6 @@ const Home = () => {
     return () => ctx.revert();
   }, []);
 
-  // 3. Shared Logic for SVGs (Keep character responsive)
   const characterLogic = `
     w-full h-full object-contain relative 
     [&_*]:transition-all [&_*]:duration-500 [&_*]:ease-out
@@ -48,16 +47,13 @@ const Home = () => {
       className="relative w-full h-[50vh] md:h-screen overflow-hidden flex items-center justify-center" 
     >
       
-      {/* =========================================================
-          MANGA MISSION DOSSIER (The Content Overlay)
-      ========================================================= */}
+      {/* MANGA MISSION DOSSIER */}
       <div className="absolute z-20 flex flex-col items-start justify-center text-left pointer-events-none select-none
-                      /* Positioning Logic to fit inside the screen */
                       w-[65%] top-[42%] left-[52%] -translate-x-1/2 -translate-y-1/2
                       md:w-[50%] md:top-[45%] md:left-[50%]
                       lg:w-[40%] lg:top-[48%]">
         
-        {/* --- 1. HEADER DATA --- */}
+        {/* HEADER DATA */}
         <div className="mission-data flex items-center justify-between w-full border-b-2 border-black/10 pb-0 mb-4 pt-10">
            <div className="flex flex-col">
               <span className="text-[8px] md:text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-widest">
@@ -67,7 +63,6 @@ const Home = () => {
                 CLASSIFIED // LEVEL 5
               </span>
            </div>
-           {/* CSS Barcode */}
            <div className="flex gap-[2px] h-4 md:h-6 opacity-60">
               {[...Array(8)].map((_, i) => (
                 <div key={i} className={`w-[2px] md:w-[3px] bg-black ${i % 2 === 0 ? 'h-full' : 'h-2/3 self-end'}`} />
@@ -75,13 +70,13 @@ const Home = () => {
            </div>
         </div>
 
-        {/* --- 2. MAIN TITLE --- */}
+        {/* MAIN TITLE */}
         <h1 className="mission-data text-4xl md:text-6xl lg:text-6xl font-black  tracking-tighter text-black leading-[0.85] mix-blend-multiply">
           PROJECT <br/>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-red-600">AHOUBA</span>
         </h1>
         
-        {/* --- 3. SUBTITLE / KANJI --- */}
+        {/* SUBTITLE */}
         <div className="mission-data flex items-center gap-3 mt-3">
            <div className="bg-black text-white text-[8px] md:text-[10px] font-bold px-2 py-0.5 uppercase skew-x-[-10deg]">
              Target: IIITM
@@ -94,14 +89,18 @@ const Home = () => {
            </p>
         </div>
 
-        {/* --- 4. THE "STAMP" BUTTON --- */}
+        {/* --- INITIALIZE BUTTON --- */}
         <div className="mission-data mt-6 relative group pointer-events-auto cursor-pointer inline-block">
-          {/* Button Shadow */}
           <div className="absolute inset-0 bg-black translate-x-1 translate-y-1 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
           
-          {/* Main Button */}
-          <button className="relative px-6 py-2 md:px-10 md:py-3 bg-orange-700 text-white font-black italic text-xs md:text-lg uppercase tracking-widest border-2 border-black hover:bg-white hover:text-orange-700 transition-colors duration-300 flex items-center gap-2 overflow-hidden">
-             {/* Hover Swipe Effect */}
+          <button 
+            /* CRITICAL FIX: 
+               We navigate to the URL path defined in your Router ('/events'), 
+               NOT the file path ('../OtherPages/EventPage').
+            */
+            onClick={() => navigate('/EventPage')}
+            className="relative px-6 py-2 md:px-10 md:py-3 bg-orange-700 text-white font-black italic text-xs md:text-lg uppercase tracking-widest border-2 border-black hover:bg-white hover:text-orange-700 transition-colors duration-300 flex items-center gap-2 overflow-hidden"
+          >
              <div className="absolute inset-0 bg-white translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 mix-blend-difference"></div>
              
              <span className="relative z-10">Initialize</span>
@@ -109,7 +108,6 @@ const Home = () => {
           </button>
         </div>
 
-        {/* --- 5. DECORATIVE "TOP SECRET" STAMP --- */}
         <div className="stamp-seal absolute -right-4 top-10 md:-right-10 md:top-12 border-4 border-red-600/30 text-red-600/30 rounded-full w-20 h-20 md:w-28 md:h-28 flex items-center justify-center -rotate-12 pointer-events-none mix-blend-multiply">
            <div className="border border-red-600/30 rounded-full w-[90%] h-[90%] flex items-center justify-center">
               <span className="font-black text-[10px] md:text-xs uppercase tracking-widest opacity-80 animate-pulse">
@@ -120,12 +118,7 @@ const Home = () => {
 
       </div>
 
-
-      {/* ------------------------------------------------------
-          SVG BACKGROUNDS
-          ------------------------------------------------------ */}
-      
-      {/* 1. Phone */}
+      {/* SVG BACKGROUNDS */}
       <PhoneBg 
         className={`block min-[324px]:hidden ${characterLogic}  
           [&_#orange-character]:scale-[1.1]
@@ -134,7 +127,6 @@ const Home = () => {
         `}
       />
 
-      {/* 2. Tablet */}
       <TabletBg 
         className={`hidden min-[324px]:block min-[463px]:hidden ${characterLogic} top-0
           [&_#orange-character]:scale-[2]
@@ -143,7 +135,6 @@ const Home = () => {
         `}
       />
 
-      {/* 3. Laptop */}
       <LaptopBg 
         className={`hidden min-[463px]:block ${characterLogic} scale-[1] top-0 lg:top-30
           [&_#orange-character]:scale-[1.9] 

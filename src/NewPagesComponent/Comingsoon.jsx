@@ -1,8 +1,15 @@
+// src/NewPagesComponent/Comingsoon.jsx
 import React from "react";
+import SEO from "../components/SEO.jsx";
 
 const ComingSoon = () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
+      <SEO 
+        title="Coming Soon" 
+        description="This section of Ahouba 2026 is currently under construction. Stay tuned for updates." 
+        url="/ComingSoon"
+      />
       
       {/* Background Glow */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900 to-black" />
@@ -10,12 +17,8 @@ const ComingSoon = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6">
-        <h1 className="text-6xl md:text-8xl font-black text-white tracking-tight">
-          COMING
-        </h1>
-        <h1 className="text-6xl md:text-8xl font-black text-amber-500 tracking-tight">
-          SOON
-        </h1>
+        <h1 className="text-6xl md:text-8xl font-black text-white tracking-tight">COMING</h1>
+        <h1 className="text-6xl md:text-8xl font-black text-amber-500 tracking-tight">SOON</h1>
 
         <p className="mt-6 text-zinc-400 max-w-md mx-auto text-lg">
           We’re crafting something legendary. Stay tuned.
@@ -28,10 +31,7 @@ const ComingSoon = () => {
         </div>
       </div>
 
-      {/* Bottom Line */}
-      <div className="absolute bottom-6 text-zinc-600 text-xs tracking-[0.5em]">
-        AHOUBA
-      </div>
+      <div className="absolute bottom-6 text-zinc-600 text-xs tracking-[0.5em]">AHOUBA</div>
     </div>
   );
 };
