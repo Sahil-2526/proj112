@@ -202,7 +202,7 @@ const EventSection = () => {
           ref={carouselWrapperRef}
           className="absolute z-[100] top-1/2 -translate-y-1/2
                      left-[50%] -translate-x-1/2 w-[85%] h-[115%]
-                     min-[390px]:left-[60%] min-[390px]:w-[60%] min-[390px]:h-[125%]
+                     min-[510px]:left-[60%] min-[510px]:w-[60%] min-[510px]:h-[125%]
                      min-[950px]:left-[20%] min-[950px]:translate-x-0 min-[950px]:w-[35%] min-[950px]:h-[135%]"
         >
           <EventCarousel />
@@ -229,7 +229,7 @@ const EventSection = () => {
         ref={textRef}
         className="absolute z-50 pointer-events-none font-bold text-black uppercase leading-none select-none tracking-tight drop-shadow-md
                    [writing-mode:horizontal-tb] top-10 left-0 w-full text-center text-7xl
-                   min-[390px]:[writing-mode:vertical-rl] min-[390px]:text-8xl min-[390px]:left-10 min-[390px]:top-[15%] min-[390px]:w-auto 
+                   min-[510px]:[writing-mode:vertical-rl] min-[510px]:text-8xl min-[510px]:left-10 min-[510px]:top-[15%] min-[510px]:w-auto 
                    min-[950px]:text-9xl min-[950px]:left-5 min-[950px]:top-[12%]"
         style={{ textOrientation: 'mixed' }}
       >
