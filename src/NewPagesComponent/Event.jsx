@@ -1,9 +1,9 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gintoki from "../assets/gintoki.webp";
-import cosplay from "../assets/events/cosplay.png"
+import cosplay from "../assets/events/cosplay.png";
 
 // --- REGISTER GSAP ---
 gsap.registerPlugin(ScrollTrigger);
@@ -71,7 +71,7 @@ const MangaButton = ({ direction, onClick }) => {
 
 // --- 3. EVENT CAROUSEL COMPONENT ---
 const EventCarousel = () => {
-  const navigate = useNavigate(); // Hook for redirection
+  const navigate = useNavigate();
   const [currIndex, setCurrIndex] = useState(0);
   const slideRef = useRef(null);
   const contentRef = useRef(null);
@@ -146,7 +146,6 @@ const EventCarousel = () => {
               <h3 className="font-black text-xl md:text-3xl leading-none uppercase line-clamp-2">{currentEvent.title}</h3>
             </div>
 
-            {/* --- REDIRECT BUTTON --- */}
             <button 
               onClick={() => navigate('/EventPage')}
               className="mt-2 w-full py-3 bg-black text-white font-black italic tracking-tighter uppercase text-sm skew-x-[-15deg] border-2 border-black hover:bg-yellow-400 hover:text-black transition-colors duration-200 active:scale-95"
@@ -192,14 +191,17 @@ const EventSection = () => {
     <section 
       ref={sectionRef} 
       id="event" 
-      className="relative w-full h-screen flex items-center justify-center overflow-hidden bg-gray-50/60"
+      className="relative z-0 w-full h-screen flex items-center justify-center overflow-hidden bg-gray-50/60"
     >
-      <div className="relative w-full bg-white/80 shadow-2xl z-10 flex items-end justify-end border-y-4 border-black h-[55vh] !overflow-visible">
+      {/* Main Container (z-40) 
+          This holds the carousel. It is behind the text (z-50) in stacking order.
+      */}
+      <div className="relative w-full bg-white/80 shadow-2xl z-40 flex items-end justify-end border-y-4 border-black h-[55vh] !overflow-visible">
         
         {/* CAROUSEL WRAPPER */}
         <div 
           ref={carouselWrapperRef}
-          className="absolute z-50 top-1/2 -translate-y-1/2
+          className="absolute z-[100] top-1/2 -translate-y-1/2
                      left-[50%] -translate-x-1/2 w-[85%] h-[115%]
                      min-[390px]:left-[60%] min-[390px]:w-[60%] min-[390px]:h-[125%]
                      min-[950px]:left-[20%] min-[950px]:translate-x-0 min-[950px]:w-[35%] min-[950px]:h-[135%]"
@@ -220,10 +222,13 @@ const EventSection = () => {
         />
       </div>
 
-      {/* EVENTS TEXT */}
+      {/* EVENTS TEXT (z-50)
+          - z-50: Puts it ON TOP of the white container (z-40).
+          - pointer-events-none: Ensures clicks pass THROUGH the text to buttons below.
+      */}
       <h2 
         ref={textRef}
-        className="absolute z-30 font-bold text-black uppercase leading-none select-none tracking-tight drop-shadow-md
+        className="absolute z-50 pointer-events-none font-bold text-black uppercase leading-none select-none tracking-tight drop-shadow-md
                    [writing-mode:horizontal-tb] top-10 left-0 w-full text-center text-7xl
                    min-[390px]:[writing-mode:vertical-rl] min-[390px]:text-8xl min-[390px]:left-10 min-[390px]:top-[15%] min-[390px]:w-auto 
                    min-[950px]:text-9xl min-[950px]:left-5 min-[950px]:top-[12%]"
