@@ -7,7 +7,7 @@ import gsap from 'gsap';
 // ==========================================
 const EVENT_DATA = [
   // --- CODING & TECH ---
-  { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE\NPROGRAMMING", desc: "Test your algorithmic prowess in a high-stakes race against the clock.", bgImg: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop", link: "https://unstop.com/p/hackathon-ahouba-indian-institute-of-information-technology-iiit-senapati-manipur-1641455" },
+  { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE\nPROGRAMMING", desc: "Test your algorithmic prowess in a high-stakes race against the clock.", bgImg: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop", link: "https://unstop.com/p/hackathon-ahouba-indian-institute-of-information-technology-iiit-senapati-manipur-1641455" },
   { id: 1, nodeId: "02", chapter: "EVENT 02", title: "TECH ART", desc: "Where creativity meets circuitry. Design visual masterpieces using code and hardware.", bgImg: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1200&auto=format&fit=crop" },
   { id: 2, nodeId: "03", chapter: "EVENT 03", title: "HACKATHON [OFFLINE]", desc: "24-48 hours of intense building, coffee, and innovation in a physical workspace.", bgImg: "https://images.unsplash.com/photo-1504384308090-c54be3852f33?q=80&w=1200&auto=format&fit=crop", link: "https://unstop.com/p/24-hours-hackathon-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643498" },
   
