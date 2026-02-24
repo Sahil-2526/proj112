@@ -22,7 +22,7 @@ import Gatekeeper from "./NewPagesComponent/Gatekeeper.jsx";
 import MangaMenu from "./NewPagesComponent/Menu.jsx";
 import Home from "./NewPagesComponent/Home.jsx";
 import Footer from "./NewPagesComponent/Footer.jsx";
-import Timeline from "./NewPagesComponent/Timeline.jsx";
+// import Timeline from "./NewPagesComponent/Timeline.jsx";
 
 // Separate Pages
 import EventPage from "./OtherPages/EventPage.jsx";
@@ -38,7 +38,7 @@ const ComingSoon = React.lazy(
 
 const About = React.lazy(() => import("./NewPagesComponent/About.jsx"));
 const Event = React.lazy(() => import("./NewPagesComponent/Event.jsx"));
-const TimelinePage = React.lazy(() => import("./NewPagesComponent/Timeline.jsx"));
+// const TimelinePage = React.lazy(() => import("./NewPagesComponent/Timeline.jsx"));
 const People = React.lazy(() => import("./NewPagesComponent/People.jsx"));
 const Sponsors = React.lazy(() => import("./NewPagesComponent/Sponsors.jsx"));
 
@@ -158,12 +158,12 @@ const MainLanding = ({
           >
             <Event />
 
-          <section
+          {/* <section
             id="timeline"
             className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
           >
             <TimelinePage />
-          </section>
+          </section> */}
 
           </section>
 
