@@ -49,7 +49,8 @@ const MangaButton = ({ direction, onClick }) => {
   return (
     <button 
       onClick={onClick}
-      className={`absolute top-1/2 -translate-y-1/2 z-50 group outline-none
+      // Z-INDEX FIX: z-[1000] ensures buttons are ALWAYS on top of everything
+      className={`absolute top-1/2 -translate-y-1/2 z-[1000] group outline-none
                   ${direction === 'left' ? '-left-8 md:-left-12' : '-right-8 md:-right-12'}`}
     >
       <div className="relative w-14 h-14 md:w-20 md:h-20 flex items-center justify-center transition-transform duration-200 group-hover:scale-125 group-active:scale-95">
@@ -193,9 +194,7 @@ const EventSection = () => {
       id="event" 
       className="relative z-0 w-full h-screen flex items-center justify-center overflow-hidden bg-gray-50/60"
     >
-      {/* Main Container (z-40) 
-          This holds the carousel. It is behind the text (z-50) in stacking order.
-      */}
+      {/* Main Container (z-40) */}
       <div className="relative w-full bg-white/80 shadow-2xl z-40 flex items-end justify-end border-y-4 border-black h-[55vh] !overflow-visible">
         
         {/* CAROUSEL WRAPPER */}
@@ -222,9 +221,9 @@ const EventSection = () => {
         />
       </div>
 
-      {/* EVENTS TEXT (z-50)
-          - z-50: Puts it ON TOP of the white container (z-40).
-          - pointer-events-none: Ensures clicks pass THROUGH the text to buttons below.
+      {/* EVENTS TEXT (z-50 + pointer-events-none)
+          This places the text visually ON TOP of the white container (z-40)
+          but allows clicks to pass through to the buttons below.
       */}
       <h2 
         ref={textRef}
