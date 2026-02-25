@@ -4,6 +4,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gintoki from "../assets/gintoki.webp";
 import cosplay from "../assets/events/cosplay.png";
+import cultural from "../assets/events/cultural.webp";
+import eblitz from "../assets/events/eblitz.webp";
+import tech from "../assets/events/tech.jpeg";
 
 // --- REGISTER GSAP ---
 gsap.registerPlugin(ScrollTrigger);
@@ -12,31 +15,31 @@ gsap.registerPlugin(ScrollTrigger);
 const EVENTS_DATA = [
   {
     id: 1,
-    date: "30.02.2026",
+    date: "21.03.2026",
     title: "TECH EVENTS",
     tags: ["BRAIN-ROTATING", "FOR NERDS"],
     color: "bg-orange-500",
-    image: "https://images.unsplash.com/photo-1612152605347-f932c6f655ae?q=80&w=800&auto=format&fit=crop"
+    image: tech
   },
   {
     id: 2,
-    date: "30.02.2026",
+    date: "21.03.2026",
     title: "CULTURAL EVENTS",
     tags: ["FUN", "ENTERTAINMENT"],
     color: "bg-blue-500",
-    image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop"
+    image: cultural
   },
   {
     id: 3,
-    date: "30.02.2026",
+    date: "21.03.2026",
     title: "E-BLITZ",
     tags: ["GAMING", "COMPETE"],
     color: "bg-red-500",
-    image: "https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=800&auto=format&fit=crop"
+    image: eblitz
   },
   {
     id: 4,
-    date: "30.02.2026",
+    date: "21.03.2026",
     title: "COSPLAY",
     tags: ["CHARM", "GLAMOUR"],
     color: "bg-yellow-500",
