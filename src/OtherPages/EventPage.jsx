@@ -10,7 +10,7 @@ import four from '../assets/EventPage/4.webp';
 const IMAGE_SEQUENCE = [one, two, three, four];
 
 // ==========================================
-// 1. DATA (Optimized: Removed Descriptions)
+// 1. DATA (Optimized)
 // ==========================================
 const RAW_EVENT_DATA = [
   // --- TECHNICAL EVENTS ---
@@ -126,6 +126,7 @@ const EventPage = () => {
   }, [activeIndex]);
 
   const handleWheel = useCallback((e) => {
+    // Scroll Guard: If sidebar is hovered, don't trigger main page transitions
     if (isAnimating.current || isSidebarHovered) return;
     if (e.deltaY > 30) nextEvent();
     else if (e.deltaY < -30) prevEvent();
@@ -134,7 +135,7 @@ const EventPage = () => {
   const touchStartY = useRef(0);
   const handleTouchStart = (e) => { touchStartY.current = e.touches[0].clientY; };
   const handleTouchEnd = (e) => {
-    if (isSidebarHovered) return;
+    if (isSidebarHovered) return; // Prevent swipe logic if interacting with sidebar
     const touchEndY = e.changedTouches[0].clientY;
     const diff = touchStartY.current - touchEndY;
     if (Math.abs(diff) > 50) {
@@ -207,11 +208,11 @@ const EventPage = () => {
         <div className="text-orange-600 font-bold tracking-[0.2em] text-[8px] md:text-[10px] mt-1 uppercase">{TOTAL_EVENTS} EVENTS IN TOTAL</div>
       </div>
 
+      {/* RIGHT SIDEBAR with Overscroll containment */}
       <div 
-        className="absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-50 h-[70vh] w-40 md:w-80 flex flex-col justify-center pointer-events-auto text-right"
+        className="absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-50 h-[70vh] w-40 md:w-65 flex flex-col justify-center pointer-events-auto text-right overscroll-contain"
         onMouseEnter={() => setIsSidebarHovered(true)}
         onMouseLeave={() => setIsSidebarHovered(false)}
-        onWheel={(e) => e.stopPropagation()}
       >
         <div className="h-full w-full overflow-y-auto no-scrollbar mask-fade-y flex flex-col gap-2 md:gap-4 py-20 scroll-smooth">
           {EVENT_DATA.map((event, index) => {
@@ -222,13 +223,13 @@ const EventPage = () => {
             return (
               <React.Fragment key={event.id}>
                 {isFirstTechnical && (
-                  <div className="mb-2 pr-2 border-r-2 border-purple-500/50">
-                    <span className="text-[12px] md:text-xs font-black text-orange-700 tracking-[0.25em] uppercase italic block whitespace-normal break-words">TECHNICAL EVENTS</span>
+                  <div className="mb-2 pr-2 border-r-2 border-orange-600/50">
+                    <span className="text-[10px] md:text-xs font-black text-orange-600 tracking-[0.25em] uppercase italic block whitespace-normal break-words">TECHNICAL EVENTS</span>
                   </div>
                 )}
                 {isFirstCultural && (
                   <div className="mt-8 mb-2 pr-2 border-r-2 border-purple-500/50">
-                    <span className="text-[12px] md:text-xs font-black text-orange-600 tracking-[0.25em] uppercase italic block whitespace-normal break-words">CULTURAL EVENTS</span>
+                    <span className="text-[10px] md:text-xs font-black text-purple-800 tracking-[0.25em] uppercase italic block whitespace-normal break-words">CULTURAL EVENTS</span>
                   </div>
                 )}
                 <div 
@@ -271,8 +272,8 @@ const EventPage = () => {
                       style={{ ...getContentStyles(index), transitionDuration: styles.transitionDuration }}
                     >
                       {isVisible && (
-                        <div className="relative flex flex-col items-center w-full px-15 py-2">
-                          <div className="flex items-center gap-2 mb-0 md:mb-16 transition-transform group-hover:-translate-y-1">
+                        <div className="relative flex flex-col items-center w-full px-4 py-2">
+                          <div className="flex items-center gap-2 mb-3 md:mb-6 transition-transform group-hover:-translate-y-1">
                             <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
                             <span className={`text-[10px] lg:text-xs font-black tracking-[0.2em] uppercase ${diff === 0 ? 'text-orange-500' : 'text-white/80'}`}>
                               {event.chapter}
@@ -280,8 +281,8 @@ const EventPage = () => {
                             <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
                           </div>
 
-                          {/* ADDED -mt-4 HERE to shift the title up */}
-                          <h2 className={`-mt-15 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-wrap break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                          {/* Title Shifted Up by -mt-6 */}
+                          <h2 className={`-mt-6 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-wrap break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
                             {event.title}
                           </h2>
 
