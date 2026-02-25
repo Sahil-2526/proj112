@@ -29,8 +29,6 @@ import EventPage from "./OtherPages/EventPage.jsx";
 
 import NotFound from "./NewPagesComponent/NotFound.jsx";
 
-import CustomCursor from "./NewPagesComponent/CustomCursor.jsx";
-
 // Lazy Load for performance
 const ComingSoon = React.lazy(
   () => import("./NewPagesComponent/Comingsoon.jsx"),
@@ -203,7 +201,6 @@ function App() {
 
   return (
     <Router>
-      <CustomCursor />
       <MangaMenu />
       <Routes>
         <Route
