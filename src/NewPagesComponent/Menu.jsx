@@ -81,7 +81,7 @@ const MangaMenu = () => {
   return (
     <div ref={containerRef} className={`fixed inset-0 z-[150] ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}>
       
-      {/* --- MENU TOGGLE BUTTON (1.2x Scale + Yellow Hover) --- */}
+      {/* --- MENU TOGGLE BUTTON --- */}
       <button 
         onClick={toggleMenu}
         className="fixed top-8 right-6 z-[160] group cursor-pointer pointer-events-auto transition-all duration-300 outline-none"
@@ -118,37 +118,47 @@ const MangaMenu = () => {
 
         {/* Parchment Area */}
         <div ref={parchmentRef} className="absolute inset-0 bg-[#F2E8CF] z-10 flex flex-col items-center justify-center opacity-0 overflow-hidden">
-           <div className="relative z-20 flex flex-col items-center justify-center gap-16 md:gap-14 w-full max-w-4xl px-10 h-full">
-              {MENU_ITEMS.map((item, index) => (
-                <div 
-                  key={item.label}
-                  onClick={() => handleLinkClick(item)}
-                  className="group relative w-full cursor-pointer flex items-center justify-between border-b border-black/10 pb-4 transition-all duration-300"
-                >
-                  {/* Chapter Label (1.2x Scale on Hover) */}
-                  <div className="flex items-center gap-4 transition-transform duration-300 group-hover:scale-[1.2] transform-gpu origin-left">
-                     <div className="w-10 h-10 border border-black flex items-center justify-center group-hover:bg-yellow-400 group-hover:border-black transition-colors duration-300">
-                        <span className="font-serif text-sm font-bold text-black">{item.chapter}</span>
-                     </div>
-                     <span className="text-xs font-mono tracking-widest text-orange-700 opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0">
-                        CHAPTER {index + 1}
-                     </span>
+           <div className="relative z-20 flex flex-col items-center justify-center gap-12 md:gap-14 w-full max-w-5xl px-6 md:px-10 h-full">
+              {MENU_ITEMS.map((item, index) => {
+                return (
+                  <div 
+                    key={item.label}
+                    onClick={() => handleLinkClick(item)}
+                    className="group relative w-full cursor-pointer flex items-center justify-start gap-6 md:gap-12 border-b border-black/10 pb-4 transition-all duration-300"
+                  >
+                    
+                    {/* 1. Chapter Box (Left Side) */}
+                    <div className="flex items-center gap-4 transition-transform duration-300 group-hover:scale-[1.2] transform-gpu origin-left shrink-0">
+                        <div className="w-10 h-10 border border-black flex items-center justify-center group-hover:bg-yellow-400 group-hover:border-black transition-colors duration-300">
+                          <span className="font-serif text-sm font-bold text-black">{item.chapter}</span>
+                        </div>
+                        <span className="text-xs font-mono tracking-widest text-orange-700 opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-x-2 group-hover:translate-x-0 hidden md:block">
+                          CHAPTER {index + 1}
+                        </span>
+                    </div>
+                    
+                    {/* 2. Main Link Text (Uniform Size: 4xl on mobile, 7xl on desktop) */}
+                    <h2 className="text-4xl md:text-7xl font-serif font-black tracking-tighter text-[#1a1a1a] transition-all duration-300 uppercase italic 
+                                  group-hover:text-orange-700 group-hover:-skew-x-12 group-hover:translate-x-4 transform-gpu text-left">
+                      {item.label === "MERCHANDISE" ? (
+                        <>
+                          <span className="md:hidden">MERCH</span>
+                          <span className="hidden md:block">MERCHANDISE</span>
+                        </>
+                      ) : (
+                        item.label
+                      )}
+                    </h2>
+                    
+                    {/* 3. Kanji Shadow (Far Right Background) */}
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 transition-all duration-500 origin-right pointer-events-none group-hover:opacity-100 group-hover:scale-[1.2] transform-gpu">
+                        <span className="text-6xl md:text-8xl font-black text-orange-900 mix-blend-multiply writing-vertical-rl select-none group-hover:text-yellow-600 transition-colors">
+                            {item.kanji}
+                        </span>
+                    </div>
                   </div>
-                  
-                  {/* Main Link Text (1.2x Scale + Skew on Hover) */}
-                  <h2 className="absolute left-1/2 -translate-x-1/2 text-5xl md:text-7xl font-serif font-black tracking-tighter text-[#1a1a1a] transition-all duration-300 uppercase italic 
-                                 group-hover:text-orange-700 group-hover:-skew-x-12 group-hover:scale-[1.2] transform-gpu">
-                    {item.label}
-                  </h2>
-                  
-                  {/* Kanji Shadow (1.2x Scale on Hover) */}
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 transition-all duration-500 origin-right pointer-events-none group-hover:opacity-100 group-hover:scale-[1.2] transform-gpu">
-                      <span className="text-6xl md:text-8xl font-black text-orange-900 mix-blend-multiply writing-vertical-rl select-none group-hover:text-yellow-600 transition-colors">
-                         {item.kanji}
-                      </span>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
            </div>
         </div>
       </div>

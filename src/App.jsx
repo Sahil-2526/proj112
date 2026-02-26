@@ -40,7 +40,7 @@ const Event = React.lazy(() => import("./NewPagesComponent/Event.jsx"));
 const People = React.lazy(() => import("./NewPagesComponent/People.jsx"));
 const Sponsors = React.lazy(() => import("./NewPagesComponent/Sponsors.jsx"));
 
-import backgroundImage from "./assets/black_clover.webp";
+import backgroundImage from "./assets/black_clover.jpeg";
 
 // ==========================================
 // MAIN LANDING COMPONENT

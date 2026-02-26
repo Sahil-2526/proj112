@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gintoki from "../assets/gintoki.webp";
-import cosplay from "../assets/events/cosplay.png";
+import cosplay from "../assets/events/cosplay.jpeg";
 import cultural from "../assets/events/cultural.webp";
 import eblitz from "../assets/events/eblitz.webp";
 import tech from "../assets/events/tech.jpeg";
