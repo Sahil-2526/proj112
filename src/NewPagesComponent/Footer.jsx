@@ -4,6 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SOCIAL_LINKS = [
+  { label: 'LI', name: 'LinkedIn', url: 'https://linkedin.com/placeholder' },
+  { label: 'FB', name: 'Facebook', url: 'https://facebook.com/placeholder' },
+  { label: 'EM', name: 'Email', url: 'mailto:contact@placeholder.com' }
+];
+
 const Footer = () => {
   const footerRef = useRef(null);
   const stampRef = useRef(null);
@@ -77,12 +83,19 @@ const Footer = () => {
             ))}
           </div>
 
-          {/* RIGHT: Socials */}
+          {/* RIGHT: Socials (LinkedIn, Facebook, Email) */}
           <div className="flex gap-4">
-            {['TW', 'IG', 'YT'].map((social) => (
-              <div key={social} className="footer-link w-9 h-9 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 cursor-pointer text-[10px] font-black">
-                {social}
-              </div>
+            {SOCIAL_LINKS.map((social) => (
+              <a 
+                key={social.label} 
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="footer-link w-9 h-9 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 cursor-pointer text-[10px] font-black"
+              >
+                {social.label}
+              </a>
             ))}
           </div>
         </div>
