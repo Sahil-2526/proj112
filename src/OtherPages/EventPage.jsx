@@ -29,7 +29,7 @@ const RAW_EVENT_DATA = [
   { id: 12, nodeId: "13", chapter: "EVENT 13", title: "BGMI\n[ONLINE]", link: "https://unstop.com/competitions/bgmi-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643546", category: "TECHNICAL" },
   { id: 13, nodeId: "14", chapter: "EVENT 14", title: "FREE FIRE [ONLINE]", link: "https://unstop.com/events/free-fire-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643605", category: "TECHNICAL" },
   { id: 14, nodeId: "15", chapter: "EVENT 15", title: "CHESS [ON-SITE]", link: "https://unstop.com/events/the-final-move-chess-tournament-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647739", category: "TECHNICAL" },
-  { id: 15, nodeId: "16", chapter: "EVENT 16", title: "MINI-MILITIA [ON-SITE]", link: "https://unstop.com/events/mini-militia-classic-esports-tournament-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipu-1647791", category: "TECHNICAL" },
+  { id: 15, nodeId: "16", chapter: "EVENT 16", title: "MINI-MILITIA\n[ON-SITE]", link: "https://unstop.com/events/mini-militia-classic-esports-tournament-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipu-1647791", category: "TECHNICAL" },
   { id: 16, nodeId: "17", chapter: "EVENT 17", title: "ARCADE", link: "", category: "TECHNICAL" },
   { id: 17, nodeId: "18", chapter: "EVENT 18", title: "ROBOWAR", link: "https://unstop.com/competitions/mecha-ragnarok-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644228", category: "TECHNICAL" },
   { id: 18, nodeId: "19", chapter: "EVENT 19", title: "LINE FOLLOWER", link: "https://unstop.com/competitions/shinobis-path-line-follower-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643909", category: "TECHNICAL" },
@@ -171,7 +171,7 @@ const EventPage = () => {
     const diff = getShortestDiff(index);
     let style = { clipPath: 'polygon(35% 60%, 35% 60%, 35% 60%)', opacity: 0, zIndex: 0, pointerEvents: 'none', backgroundColor: '#3f3f46', transitionDuration: '800ms' };
     if (diff === 0) style = { ...style, clipPath: 'polygon(1% 1%, 99% 1%, 35% 56%)', opacity: 1, zIndex: 40, pointerEvents: 'auto', backgroundColor: '#52525b' };
-    else if (diff === 1) style = { ...style, clipPath: 'polygon(99% 3%, 99% 99%, 38% 60%)', opacity: 0.8, zIndex: 30, pointerEvents: 'auto', backgroundColor: '#3f3f46' };
+    else if (diff === 1) style = { ...style, clipPath: 'polygon(99% 3%, 99% 99%, 38% 60%)', opacity: 0.6, zIndex: 30, pointerEvents: 'auto', backgroundColor: '#3f3f46' };
     else if (diff === 2) style = { ...style, clipPath: 'polygon(97% 99%, 1% 99%, 35% 64%)', opacity: 0.5, zIndex: 20, pointerEvents: 'none', backgroundColor: '#27272a' };
     else if (diff === -1) style = { ...style, clipPath: 'polygon(1% 97%, 1% 3%, 32% 60%)', opacity: 0.25, zIndex: 10, pointerEvents: 'auto', backgroundColor: '#18181b' };
     return style;
@@ -214,7 +214,7 @@ const EventPage = () => {
         // STOP PROPAGATION HERE is the key for separate scrolling
         onWheel={(e) => e.stopPropagation()}
       >
-        <div className="h-full w-full overflow-y-auto no-scrollbar mask-fade-y flex flex-col gap-2 md:gap-4 py-20 scroll-smooth">
+        <div className="h-full w-full overflow-y-auto no-scrollbar mask-fade-y flex flex-col gap-3 md:gap-4 py-20 scroll-smooth">
           {EVENT_DATA.map((event, index) => {
             const isActive = index === activeIndex;
             const isFirstTechnical = index === 0;
@@ -235,7 +235,7 @@ const EventPage = () => {
                 <div 
                   ref={el => itemRefs.current[index] = el}
                   onClick={() => goToEvent(index)} 
-                  className={`group flex items-center justify-end gap-1 md:gap-3 cursor-pointer transition-all duration-300 ${isActive ? 'opacity-100' : 'opacity-20 hover:opacity-100'}`}
+                  className={`group flex items-center justify-end gap-1 md:gap-3 cursor-pointer transition-all duration-300 ${isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
                 >
                   <span className={`text-[8px] md:text-xs font-black transition-all duration-300 whitespace-normal break-words max-w-[80%] ${isActive ? 'text-orange-500 scale-125 origin-right' : 'text-white'}`}>
                     {event.nodeId} - {event.title.replace('\n', ' ')}
@@ -282,7 +282,7 @@ const EventPage = () => {
                           </div>
 
                           {/* Title Shifted Up */}
-                          <h2 className={`-mt-4 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-wrap break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                          <h2 className={`-mt-25 md:mt-5 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-wrap break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
                             {event.title}
                           </h2>
 
