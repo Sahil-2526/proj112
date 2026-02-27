@@ -111,7 +111,9 @@ const MainLanding = ({
       {/* GLOBAL BACKGROUND */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+          // UPDATED: Removed 'bg-fixed'. Relies on the parent 'fixed inset-0' to hold position.
+          // This is generally more stable across browsers for a static wallpaper feel.
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
           style={{
             backgroundImage: `url(${backgroundImage})`,
             opacity: imageLoaded ? 0.6 : 0,

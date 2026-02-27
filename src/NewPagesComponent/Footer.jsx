@@ -45,7 +45,7 @@ const Footer = () => {
   return (
     <footer 
       ref={footerRef}
-      className="relative w-full bg-[#050505] border-t border-white/5 pt-16 pb-8 overflow-hidden text-white"
+      className="relative w-full h-full bg-[#050505] border-t border-white/5 pt-16 pb-8 overflow-hidden text-white"
     >
       {/* Subtle Screentone Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 

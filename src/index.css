@@ -23,3 +23,8 @@
 .animate-spin-slow {
   animation: spin-slow 8s linear infinite;
 }
+
+
+html, body {
+  overflow-x: hidden;
+}
