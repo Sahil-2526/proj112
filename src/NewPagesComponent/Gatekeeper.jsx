@@ -1,6 +1,8 @@
 // Gatekeeper.jsx
 import React, { useState, useEffect } from 'react';
 import './Gatekeeper.css';
+import logo from "../assets/logo.png";
+import { href } from 'react-router-dom';
 
 const Gatekeeper = ({ onSelect }) => {
   const [timeLeft, setTimeLeft] = useState(10);
@@ -22,11 +24,11 @@ const Gatekeeper = ({ onSelect }) => {
     */
     <div className="manga-gate fixed inset-0 z-[200] bg-black overflow-hidden">
       {/* Speed lines reused from your AnimeHero component */}
-      <div className="speed-lines"></div> 
-      
+      <div className="speed-lines"></div>
+
       <div className="choice-stage">
         {/* 3D / Anime Cover Side */}
-        <div className="manga-panel p-3d" onClick={() => onSelect('3d')}>
+        <div className="manga-panel p-3d" onClick={() => window.location.href = 'https://3d.ahouba.com'}>
           <div className="panel-image anime-bg"></div>
           <div className="panel-overlay blue-tint"></div>
           <div className="panel-content">
@@ -47,9 +49,21 @@ const Gatekeeper = ({ onSelect }) => {
       </div>
 
       <div className="impact-zone">
-        <div className="logo-seal bg-orange-700 border-4 border-black shadow-[4px_4px_0px_0px_white]">AHOUBA</div>
-        <h1 className="vs-title font-black italic">CHOOSE<br/><span>YOUR SIDE</span></h1>
-        
+        <div className="relative flex flex-col items-center justify-center">
+          {/* LOGO */}
+          <img
+            src={logo}
+            alt="Ahouba Logo"
+            className="w-24 md:w-32 mb-4"
+          />
+
+          {/* TITLE */}
+          <h1 className="logo-seal bg-orange-700 border-4 border-black shadow-[4px_4px_0px_0px_white]">
+            AHOUBA
+          </h1>
+        </div>
+        <h1 className="vs-title font-black italic">CHOOSE<br /><span>YOUR SIDE</span></h1>
+
         <div className="gate-timer border-2 border-white/20">
           <div className="timer-progress bg-orange-700 shadow-[0_0_15px_#C2410C]" style={{ width: `${timeLeft * 10}%` }}></div>
           <span className="timer-count font-mono tracking-tighter">INITIALIZING IN {timeLeft}S</span>
