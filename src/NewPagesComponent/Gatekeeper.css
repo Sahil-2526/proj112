@@ -53,7 +53,7 @@
 
 /* Image Assignments */
 .anime-bg {
-  background-image: url('../assets/anime-cover.webp'); 
+  background-image: url('../assets/anime-cover.webp');
 }
 
 .manga-bg {
@@ -76,15 +76,15 @@
 }
 
 .manga-panel:hover .panel-overlay {
-  opacity: 0.3; 
+  opacity: 0.3;
 }
 
-.blue-tint { 
-  background: linear-gradient(135deg, #0d47a1, #2196f3); 
+.blue-tint {
+  background: linear-gradient(135deg, #0d47a1, #2196f3);
 }
 
-.orange-tint { 
-  background: linear-gradient(135deg, #ff6b35, #f7931e); 
+.orange-tint {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
 }
 
 /* Panel Content Shadows */
@@ -98,7 +98,8 @@
 }
 
 .panel-text {
-  font-family: 'Bangers', cursive; /* Now this will work */
+  font-family: 'Bangers', cursive;
+  /* Now this will work */
   font-size: 7rem;
   color: #fff;
   text-shadow: 10px 10px 0px #000;
@@ -106,7 +107,8 @@
 }
 
 .sub-text {
-  font-family: 'Rubik', sans-serif; /* Now this will work */
+  font-family: 'Rubik', sans-serif;
+  /* Now this will work */
   font-weight: 900;
   background: #fff;
   color: #000;
@@ -177,4 +179,83 @@
   font-weight: 900;
   font-size: 0.8rem;
   color: #000;
+}
+
+/* ========================= */
+/* MOBILE RESPONSIVE FIX */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+  .choice-stage {
+    flex-direction: column;
+  }
+
+  .manga-panel {
+    width: 100%;
+    height: 52vh;
+    flex: none;
+  }
+
+  .manga-panel:hover {
+    flex: none;
+  }
+
+  .p-3d {
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
+
+  .p-2d {
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+    margin-left: 0;
+    margin-top: -20px;  /* Pull upward slightly */
+  }
+
+  /* Adjust panel text size */
+  .panel-text {
+    font-size: 4rem;
+    text-shadow: 6px 6px 0px #000;
+  }
+
+  .sub-text {
+    font-size: 0.8rem;
+  }
+
+  /* Resize center UI */
+  .vs-title {
+    font-size: 3rem;
+  }
+
+  .vs-title span {
+    font-size: 4rem;
+  }
+
+  .logo-seal {
+    font-size: 1.5rem;
+  }
+
+  .gate-timer {
+    width: 220px;
+    height: 35px;
+  }
+
+  .choice-stage {
+    gap: 4px;
+  }
+
+  .panel-content {
+    bottom: 40%;
+  }
+
+  .panel-text {
+    font-size: 3.5rem;
+  }
+
+  .sub-text {
+    font-size: 0.7rem;
+  }
+
+  .impact-zone {
+    transform: translate(-50%, -50%) scale(0.85);
+  }
 }
