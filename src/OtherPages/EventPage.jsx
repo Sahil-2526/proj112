@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom'; // 1. Import useLocation
 import gsap from 'gsap';
 import one from '../assets/EventPage/1.webp';
 import two from '../assets/EventPage/2.jpeg';
@@ -55,13 +55,15 @@ const RAW_EVENT_DATA = [
 const EVENT_DATA = RAW_EVENT_DATA.map((event, index) => ({
   ...event,
   bgImg: IMAGE_SEQUENCE[index % IMAGE_SEQUENCE.length],
-  titleSize: event.titleSize || "text-[6vw] md:text-[4vw] lg:text-[3.5vw]",
+  titleSize: event.titleSize || "text-[8vw] md:text-[4vw] lg:text-[3.5vw]",
   link: event.link ? event.link : `/events/${event.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 }));
 
 const EventPage = () => {
   const navigate = useNavigate();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const location = useLocation(); // 2. Access location state
+  const [activeIndex, setActiveIndex] = useState(location.state?.initialIndex || 0); // 3. Initialize state from location
+  
   const isAnimating = useRef(false);
   const stringPathRef = useRef(null);
   const itemRefs = useRef([]);
@@ -133,9 +135,7 @@ const EventPage = () => {
   const touchStartY = useRef(0);
   const handleTouchStart = (e) => { touchStartY.current = e.touches[0].clientY; };
   const handleTouchEnd = (e) => {
-    // Only trigger swipe if NOT in sidebar
     if (e.target.closest('.sidebar-container')) return;
-
     const touchEndY = e.changedTouches[0].clientY;
     const diff = touchStartY.current - touchEndY;
     if (Math.abs(diff) > 50) {
@@ -171,19 +171,19 @@ const EventPage = () => {
     const diff = getShortestDiff(index);
     let style = { clipPath: 'polygon(35% 60%, 35% 60%, 35% 60%)', opacity: 0, zIndex: 0, pointerEvents: 'none', backgroundColor: '#3f3f46', transitionDuration: '800ms' };
     if (diff === 0) style = { ...style, clipPath: 'polygon(1% 1%, 99% 1%, 35% 56%)', opacity: 1, zIndex: 40, pointerEvents: 'auto', backgroundColor: '#52525b' };
-    else if (diff === 1) style = { ...style, clipPath: 'polygon(99% 3%, 99% 99%, 38% 60%)', opacity: 0.6, zIndex: 30, pointerEvents: 'auto', backgroundColor: '#3f3f46' };
-    else if (diff === 2) style = { ...style, clipPath: 'polygon(97% 99%, 1% 99%, 35% 64%)', opacity: 0.5, zIndex: 20, pointerEvents: 'none', backgroundColor: '#27272a' };
-    else if (diff === -1) style = { ...style, clipPath: 'polygon(1% 97%, 1% 3%, 32% 60%)', opacity: 0.25, zIndex: 10, pointerEvents: 'auto', backgroundColor: '#18181b' };
+    else if (diff === 1) style = { ...style, clipPath: 'polygon(99% 3%, 99% 99%, 38% 60%)', opacity: 0.8, zIndex: 30, pointerEvents: 'auto', backgroundColor: '#3f3f46' };
+    else if (diff === 2) style = { ...style, clipPath: 'polygon(97% 99%, 1% 99%, 35% 64%)', opacity: 0.6, zIndex: 20, pointerEvents: 'none', backgroundColor: '#27272a' };
+    else if (diff === -1) style = { ...style, clipPath: 'polygon(1% 97%, 1% 3%, 32% 60%)', opacity: 0.4, zIndex: 10, pointerEvents: 'auto', backgroundColor: '#18181b' };
     return style;
   };
 
   const getContentStyles = (index) => {
     const diff = getShortestDiff(index);
-    if (diff === 0) return { top: '22%', left: '41%', transform: 'translate(-50%, -50%) scale(1)' };
-    if (diff === 1) return { top: '50%', left: '75%', transform: 'translate(-50%, -50%) scale(0.85)' };
-    if (diff === 2) return { top: '82%', left: '45%', transform: 'translate(-50%, -50%) scale(0.6)' };
-    if (diff === -1) return { top: '50%', left: '15%', transform: 'translate(-50%, -50%) scale(0.4)' };
-    return { top: '50%', left: '50%', transform: 'translate(-50%, -50%) scale(0.1)' };
+    if (diff === 0) return { top: '22%', left: '41%', transform: 'translate(-50%, -50%) scale(1)', width: '90vw' };
+    if (diff === 1) return { top: '50%', left: '75%', transform: 'translate(-50%, -50%) scale(0.85)', width: '65vw' };
+    if (diff === 2) return { top: '82%', left: '45%', transform: 'translate(-50%, -50%) scale(0.6)', width: '65vw' };
+    if (diff === -1) return { top: '50%', left: '15%', transform: 'translate(-50%, -50%) scale(0.4)', width: '65vw' };
+    return { top: '50%', left: '50%', transform: 'translate(-50%, -50%) scale(0.1)', width: '65vw' };
   };
 
   return (
@@ -211,7 +211,6 @@ const EventPage = () => {
       {/* RIGHT SIDEBAR */}
       <div 
         className="sidebar-container absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-50 h-[70vh] w-40 md:w-65 flex flex-col justify-center pointer-events-auto text-right overscroll-contain"
-        // STOP PROPAGATION HERE is the key for separate scrolling
         onWheel={(e) => e.stopPropagation()}
       >
         <div className="h-full w-full overflow-y-auto no-scrollbar mask-fade-y flex flex-col gap-3 md:gap-4 py-20 scroll-smooth">
@@ -254,6 +253,7 @@ const EventPage = () => {
           const isVisible = (diff >= -1 && diff <= 2);
           const isNearby = (diff >= -2 && diff <= 3);
           const styles = getContainerStyles(index);
+          const contentStyle = getContentStyles(index);
 
           return (
             <div key={event.id} className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: styles.zIndex }}>
@@ -268,8 +268,8 @@ const EventPage = () => {
                     <div className="absolute inset-0 bg-zinc-950/40 mix-blend-multiply transition-opacity group-hover:opacity-0 pointer-events-none" />
 
                     <div
-                      className="absolute flex flex-col items-center justify-center text-center transition-all ease-[cubic-bezier(0.25,1,0.5,1)] w-[90vw] md:w-[65vw] lg:w-[45vw] pointer-events-none"
-                      style={{ ...getContentStyles(index), transitionDuration: styles.transitionDuration }}
+                      className="absolute flex flex-col items-center justify-center text-center transition-all ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none"
+                      style={{ ...contentStyle, transitionDuration: styles.transitionDuration }}
                     >
                       {isVisible && (
                         <div className="relative flex flex-col items-center w-full px-4 py-2">
@@ -281,10 +281,19 @@ const EventPage = () => {
                             <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
                           </div>
 
-                          {/* Title Shifted Up */}
-                          <h2 className={`-mt-25 md:mt-5 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-wrap break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                          {/* Title Shifted Up & Wrapped */}
+                          <h2 className={`-mt-25 md:mt-5 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-line break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
                             {event.title}
                           </h2>
+
+                          {/* Description box removed, but if you re-add it, verify it has content: */}
+                          {event.desc && (
+                            <div className="mt-4 md:mt-8 relative w-full max-w-[90%] md:max-w-[80%]">
+                              <p className={`text-zinc-200 font-medium italic px-4 py-2 md:py-4 bg-zinc-950/80 border-l-4 border-orange-600 backdrop-blur-md transition-opacity ${diff === 0 ? 'opacity-100' : 'opacity-0'}`}>
+                                {event.desc}
+                              </p>
+                            </div>
+                          )}
 
                           {diff === 0 && (
                             <div className="absolute top-[100%] mt-6 left-[45%] -translate-x-1/2 w-full flex flex-col gap-1 items-center justify-center pointer-events-none">
@@ -298,7 +307,9 @@ const EventPage = () => {
                           )}
                         </div>
                       )}
-                      {isVisible && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[40vw] md:text-[30vw] lg:text-[25vw] font-black text-white/5 italic tracking-tighter select-none -z-10 mix-blend-overlay transition-all group-hover:text-white/10 group-hover:scale-105">{event.nodeId}</div>}
+                      
+                      {/* Reduced ID size to 25vw on mobile to fix cutting */}
+                      {isVisible && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25vw] md:text-[30vw] lg:text-[25vw] font-black text-white/5 italic tracking-tighter select-none -z-10 mix-blend-overlay transition-all group-hover:text-white/10 group-hover:scale-105">{event.nodeId}</div>}
                     </div>
                   </>
                 )}
