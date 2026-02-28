@@ -158,13 +158,6 @@ const MainLanding = ({
           >
             <Event />
 
-          {/* <section
-            id="timeline"
-            className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
-          >
-            <TimelinePage />
-          </section> */}
-
           </section>
 
           {/* PEOPLE SECTION */}

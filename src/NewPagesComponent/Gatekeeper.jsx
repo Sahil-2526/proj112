@@ -28,7 +28,7 @@ const Gatekeeper = ({ onSelect }) => {
 
       <div className="choice-stage">
         {/* 3D / Anime Cover Side */}
-        <div className="manga-panel p-3d" onClick={() => window.location.href = 'https://3d.ahouba.com'}>
+        <div className="manga-panel p-3d" onClick={() => window.location.href = 'https://ahouba3d.pages.dev/'}>
           <div className="panel-image anime-bg"></div>
           <div className="panel-overlay blue-tint"></div>
           <div className="panel-content">
