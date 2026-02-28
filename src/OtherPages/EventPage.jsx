@@ -23,11 +23,11 @@ const RAW_EVENT_DATA = [
   { id: 6, nodeId: "07", chapter: "EVENT 07", title: "AUDIO EDITING", link: "https://unstop.com/competitions/oto-no-jutsu-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647677", category: "TECHNICAL" },
   { id: 7, nodeId: "08", chapter: "EVENT 08", title: "VIDEO EDITING", link: "https://unstop.com/events/render-x-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647706", category: "TECHNICAL" },
   { id: 8, nodeId: "09", chapter: "EVENT 09", title: "UI/UX DESIGN", link: "https://unstop.com/competitions/ui-no-jutsu-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647697", category: "TECHNICAL" },
-  { id: 9, nodeId: "10", chapter: "EVENT 10", title: "APP DEVELOPMENT", link: "https://unstop.com/hackathons/appsprint-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643803", category: "TECHNICAL" },
+  { id: 9, nodeId: "10", chapter: "EVENT 10", title: "APP\nDEVELOPMENT", link: "https://unstop.com/hackathons/appsprint-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643803", category: "TECHNICAL" },
   { id: 10, nodeId: "11", chapter: "EVENT 11", title: "3-D DESIGN", link: "https://unstop.com/competitions/3d-titans-rise-of-creators-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647650", category: "TECHNICAL" },
-  { id: 11, nodeId: "12", chapter: "EVENT 12", title: "VALORANT [ONLINE]", link: "https://unstop.com/competitions/e-blitz-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643797", category: "TECHNICAL" },
+  { id: 11, nodeId: "12", chapter: "EVENT 12", title: "VALORANT\n[ONLINE]", link: "https://unstop.com/competitions/e-blitz-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643797", category: "TECHNICAL" },
   { id: 12, nodeId: "13", chapter: "EVENT 13", title: "BGMI\n[ONLINE]", link: "https://unstop.com/competitions/bgmi-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643546", category: "TECHNICAL" },
-  { id: 13, nodeId: "14", chapter: "EVENT 14", title: "FREE FIRE [ONLINE]", link: "https://unstop.com/events/free-fire-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643605", category: "TECHNICAL" },
+  { id: 13, nodeId: "14", chapter: "EVENT 14", title: "FREE FIRE\n[ONLINE]", link: "https://unstop.com/events/free-fire-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643605", category: "TECHNICAL" },
   { id: 14, nodeId: "15", chapter: "EVENT 15", title: "CHESS [ON-SITE]", link: "https://unstop.com/events/the-final-move-chess-tournament-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647739", category: "TECHNICAL" },
   { id: 15, nodeId: "16", chapter: "EVENT 16", title: "MINI-MILITIA\n[ON-SITE]", link: "https://unstop.com/events/mini-militia-classic-esports-tournament-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipu-1647791", category: "TECHNICAL" },
   { id: 16, nodeId: "17", chapter: "EVENT 17", title: "ARCADE", link: "", category: "TECHNICAL" },
@@ -41,10 +41,10 @@ const RAW_EVENT_DATA = [
   { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SCRAP TECH", link: "https://unstop.com/competitions/reforge-innovation-scrap-cum-innovation-tech-expo-ahouba-30-indian-institute-of-information-technology-iiit-1647272", category: "TECHNICAL" },
 
   // --- CULTURAL EVENTS ---
-  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SOLO DANCE (IIITM)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647221", category: "CULTURAL" },
-  { id: 26, nodeId: "27", chapter: "EVENT 27", title: "SOLO DANCE (OPEN)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647007", category: "CULTURAL" },
-  { id: 27, nodeId: "28", chapter: "EVENT 28", title: "GROUP DANCE (IIITM)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647022", category: "CULTURAL" },
-  { id: 28, nodeId: "29", chapter: "EVENT 29", title: "GROUP DANCE (OPEN)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643535", category: "CULTURAL" },
+  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SOLO DANCE\n(IIITM)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647221", category: "CULTURAL" },
+  { id: 26, nodeId: "27", chapter: "EVENT 27", title: "SOLO DANCE\n(OPEN)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647007", category: "CULTURAL" },
+  { id: 27, nodeId: "28", chapter: "EVENT 28", title: "GROUP DANCE\n(IIITM)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647022", category: "CULTURAL" },
+  { id: 28, nodeId: "29", chapter: "EVENT 29", title: "GROUP DANCE\n(OPEN)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643535", category: "CULTURAL" },
   { id: 29, nodeId: "30", chapter: "EVENT 30", title: "SINGING", link: "https://unstop.com/events/singing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647204", category: "CULTURAL" },
   { id: 30, nodeId: "31", chapter: "EVENT 31", title: "DRAWING", link: "https://unstop.com/events/drawing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647048", category: "CULTURAL" },
   { id: 31, nodeId: "32", chapter: "EVENT 32", title: "DEBATE", link: "https://unstop.com/events/debate-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647033", category: "CULTURAL" },
@@ -179,7 +179,7 @@ const EventPage = () => {
 
   const getContentStyles = (index) => {
     const diff = getShortestDiff(index);
-    if (diff === 0) return { top: '22%', left: '41%', transform: 'translate(-50%, -50%) scale(1)', width: '90vw' };
+    if (diff === 0) return { top: '22%', left: '45%', transform: 'translate(-50%, -50%) scale(1)', width: '90vw' };
     if (diff === 1) return { top: '50%', left: '75%', transform: 'translate(-50%, -50%) scale(0.85)', width: '65vw' };
     if (diff === 2) return { top: '82%', left: '45%', transform: 'translate(-50%, -50%) scale(0.6)', width: '65vw' };
     if (diff === -1) return { top: '50%', left: '15%', transform: 'translate(-50%, -50%) scale(0.4)', width: '65vw' };
@@ -282,18 +282,9 @@ const EventPage = () => {
                           </div>
 
                           {/* Title Shifted Up & Wrapped */}
-                          <h2 className={`-mt-25 md:mt-5 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-line break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                          <h2 className={`-mt-27 md:mt-0  font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-line break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
                             {event.title}
                           </h2>
-
-                          {/* Description box removed, but if you re-add it, verify it has content: */}
-                          {event.desc && (
-                            <div className="mt-4 md:mt-8 relative w-full max-w-[90%] md:max-w-[80%]">
-                              <p className={`text-zinc-200 font-medium italic px-4 py-2 md:py-4 bg-zinc-950/80 border-l-4 border-orange-600 backdrop-blur-md transition-opacity ${diff === 0 ? 'opacity-100' : 'opacity-0'}`}>
-                                {event.desc}
-                              </p>
-                            </div>
-                          )}
 
                           {diff === 0 && (
                             <div className="absolute top-[100%] mt-6 left-[45%] -translate-x-1/2 w-full flex flex-col gap-1 items-center justify-center pointer-events-none">
