@@ -1,17 +1,13 @@
 import React, { useState, useEffect, useRef, useLayoutEffect, useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom'; // 1. Import useLocation
+import { useNavigate, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import one from '../assets/EventPage/1.webp';
 import two from '../assets/EventPage/2.jpeg';
 import three from '../assets/EventPage/3.jpeg';
 import four from '../assets/EventPage/4.webp';
 
-// Array for sequential image mapping
 const IMAGE_SEQUENCE = [one, two, three, four];
 
-// ==========================================
-// 1. DATA (Optimized: Removed Descriptions)
-// ==========================================
 const RAW_EVENT_DATA = [
   // --- TECHNICAL EVENTS ---
   { id: 0, nodeId: "01", chapter: "EVENT 01", title: "COMPETITIVE\nPROGRAMMING", link: "https://unstop.com/hackathons/ahouba-competitive-programming-code-senpai-ahouba-30-indian-institute-of-information-technology-iiit-senapati-1647264", category: "TECHNICAL" },
@@ -61,8 +57,8 @@ const EVENT_DATA = RAW_EVENT_DATA.map((event, index) => ({
 
 const EventPage = () => {
   const navigate = useNavigate();
-  const location = useLocation(); // 2. Access location state
-  const [activeIndex, setActiveIndex] = useState(location.state?.initialIndex || 0); // 3. Initialize state from location
+  const location = useLocation();
+  const [activeIndex, setActiveIndex] = useState(location.state?.initialIndex || 0);
   
   const isAnimating = useRef(false);
   const stringPathRef = useRef(null);
@@ -250,60 +246,53 @@ const EventPage = () => {
       <div className="absolute inset-0 w-full h-full z-10 pointer-events-none">
         {EVENT_DATA.map((event, index) => {
           const diff = getShortestDiff(index);
-          const isVisible = (diff >= -1 && diff <= 2);
-          const isNearby = (diff >= -2 && diff <= 3);
+          const isNearby = (diff >= -2 && diff <= 3); // FIX: Only render layers within visual range
+          
+          if (!isNearby) return null; // This prevents the browser from trying to render all 34 layers at once
+
           const styles = getContainerStyles(index);
           const contentStyle = getContentStyles(index);
 
           return (
             <div key={event.id} className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: styles.zIndex }}>
               <div
-                className={`group absolute inset-0 w-full h-full overflow-hidden transition-all ease-[cubic-bezier(0.25,1,0.5,1)] hover:!duration-150 ${isVisible ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'}`}
+                className={`group absolute inset-0 w-full h-full overflow-hidden transition-all ease-[cubic-bezier(0.25,1,0.5,1)] hover:!duration-150 ${Math.abs(diff) <= 1 ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'}`}
                 style={{ clipPath: styles.clipPath, opacity: styles.opacity, backgroundColor: styles.backgroundColor, transitionDuration: styles.transitionDuration }}
                 onClick={() => handleEventClick(index, event.link)}
               >
-                {isNearby && (
-                  <>
-                    <img src={event.bgImg} alt="" loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-all duration-[400ms] group-hover:scale-110 ${diff === 0 ? 'grayscale-[20%] contrast-100 scale-100 opacity-90' : 'grayscale contrast-150 brightness-50 opacity-30'} group-hover:grayscale-0 group-hover:opacity-100`} />
-                    <div className="absolute inset-0 bg-zinc-950/40 mix-blend-multiply transition-opacity group-hover:opacity-0 pointer-events-none" />
+                <img src={event.bgImg} alt="" loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-all duration-[400ms] group-hover:scale-110 ${diff === 0 ? 'grayscale-[20%] contrast-100 scale-100 opacity-90' : 'grayscale contrast-150 brightness-50 opacity-30'} group-hover:grayscale-0 group-hover:opacity-100`} />
+                <div className="absolute inset-0 bg-zinc-950/40 mix-blend-multiply transition-opacity group-hover:opacity-0 pointer-events-none" />
 
-                    <div
-                      className="absolute flex flex-col items-center justify-center text-center transition-all ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none"
-                      style={{ ...contentStyle, transitionDuration: styles.transitionDuration }}
-                    >
-                      {isVisible && (
-                        <div className="relative flex flex-col items-center w-full px-4 py-2">
-                          <div className="flex items-center gap-2 mb-3 md:mb-6 transition-transform group-hover:-translate-y-1">
-                            <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
-                            <span className={`text-[10px] lg:text-xs font-black tracking-[0.2em] uppercase ${diff === 0 ? 'text-orange-500' : 'text-white/80'}`}>
-                              {event.chapter}
-                            </span>
-                            <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
-                          </div>
-
-                          {/* Title Shifted Up & Wrapped */}
-                          <h2 className={`-mt-27 md:mt-0  font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-line break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
-                            {event.title}
-                          </h2>
-
-                          {diff === 0 && (
-                            <div className="absolute top-[100%] mt-6 left-[45%] -translate-x-1/2 w-full flex flex-col gap-1 items-center justify-center pointer-events-none">
-                              <span className="text-orange-500 font-black text-[10px] md:text-xs tracking-[0.2em] uppercase animate-pulse drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]">
-                                [ CLICK TO ]
-                              </span>
-                              <span className="text-orange-500 font-black text-[10px] md:text-xs tracking-[0.2em] uppercase animate-pulse drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]">
-                                REGISTER
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                      
-                      {/* Reduced ID size to 25vw on mobile to fix cutting */}
-                      {isVisible && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25vw] md:text-[30vw] lg:text-[25vw] font-black text-white/5 italic tracking-tighter select-none -z-10 mix-blend-overlay transition-all group-hover:text-white/10 group-hover:scale-105">{event.nodeId}</div>}
+                <div
+                  className="absolute flex flex-col items-center justify-center text-center transition-all ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none"
+                  style={{ ...contentStyle, transitionDuration: styles.transitionDuration }}
+                >
+                  <div className="relative flex flex-col items-center w-full px-4 py-2">
+                    <div className="flex items-center gap-2 mb-3 md:mb-6 transition-transform group-hover:-translate-y-1">
+                      <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
+                      <span className={`text-[10px] lg:text-xs font-black tracking-[0.2em] uppercase ${diff === 0 ? 'text-orange-500' : 'text-white/80'}`}>
+                        {event.chapter}
+                      </span>
+                      <div className={`w-6 md:w-8 h-1 skew-x-[-20deg] ${diff === 0 ? 'bg-orange-600' : 'bg-white/40'}`} />
                     </div>
-                  </>
-                )}
+
+                    <h2 className={`-mt-27 md:mt-0 font-black italic tracking-tighter leading-none uppercase drop-shadow-[2px_2px_10px_rgba(0,0,0,0.8)] whitespace-pre-line break-words transition-all group-hover:text-white ${event.titleSize} ${diff === 0 ? 'text-white' : 'text-zinc-400'}`}>
+                      {event.title}
+                    </h2>
+
+                    {diff === 0 && (
+                      <div className="absolute top-[100%] mt-6 left-[45%] -translate-x-1/2 w-full flex flex-col gap-1 items-center justify-center pointer-events-auto">
+                        <span className="text-orange-500 font-black text-[10px] md:text-xs tracking-[0.2em] uppercase animate-pulse drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]">
+                          [ CLICK TO ]
+                        </span>
+                        <span className="text-orange-500 font-black text-[10px] md:text-xs tracking-[0.2em] uppercase animate-pulse drop-shadow-[0_0_10px_rgba(249,115,22,0.8)]">
+                          REGISTER
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  {diff === 0 && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25vw] md:text-[30vw] lg:text-[25vw] font-black text-white/5 italic tracking-tighter select-none -z-10 mix-blend-overlay transition-all group-hover:text-white/10 group-hover:scale-105">{event.nodeId}</div>}
+                </div>
               </div>
             </div>
           );
