@@ -165,7 +165,7 @@ const MainLanding = ({
             id="people"
             className="w-full h-auto py-4 mt-20 md:mt-30 md:py-0"
           >
-            <People />
+            <People /> 
           </section>
 
           {/* SPONSORS SECTION */}
