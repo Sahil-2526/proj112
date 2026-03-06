@@ -1,7 +1,7 @@
 // src/OtherPages/PeoplePage.jsx
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './PeoplePage.css';
+import './Peoplepage.css';
 
 // ==========================================
 // VITE ASSET HELPER FUNCTION
