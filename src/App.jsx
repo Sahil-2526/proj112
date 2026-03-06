@@ -22,21 +22,17 @@ import Gatekeeper from "./NewPagesComponent/Gatekeeper.jsx";
 import MangaMenu from "./NewPagesComponent/Menu.jsx";
 import Home from "./NewPagesComponent/Home.jsx";
 import Footer from "./NewPagesComponent/Footer.jsx";
-// import Timeline from "./NewPagesComponent/Timeline.jsx";
 
 // Separate Pages
 import EventPage from "./OtherPages/EventPage.jsx";
-
+// 1. ADDED IMPORT FOR PEOPLE PAGE
+import PeoplePage from "./OtherPages/PeoplePage.jsx"; 
 import NotFound from "./NewPagesComponent/NotFound.jsx";
 
 // Lazy Load for performance
-const ComingSoon = React.lazy(
-  () => import("./NewPagesComponent/Comingsoon.jsx"),
-);
-
+const ComingSoon = React.lazy(() => import("./NewPagesComponent/Comingsoon.jsx"));
 const About = React.lazy(() => import("./NewPagesComponent/About.jsx"));
 const Event = React.lazy(() => import("./NewPagesComponent/Event.jsx"));
-// const TimelinePage = React.lazy(() => import("./NewPagesComponent/Timeline.jsx"));
 const People = React.lazy(() => import("./NewPagesComponent/People.jsx"));
 const Sponsors = React.lazy(() => import("./NewPagesComponent/Sponsors.jsx"));
 
@@ -111,8 +107,6 @@ const MainLanding = ({
       {/* GLOBAL BACKGROUND */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
-          // UPDATED: Removed 'bg-fixed'. Relies on the parent 'fixed inset-0' to hold position.
-          // This is generally more stable across browsers for a static wallpaper feel.
           className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
           style={{
             backgroundImage: `url(${backgroundImage})`,
@@ -157,7 +151,6 @@ const MainLanding = ({
             className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
           >
             <Event />
-
           </section>
 
           {/* PEOPLE SECTION */}
@@ -184,13 +177,19 @@ const MainLanding = ({
 // ROOT APP COMPONENT
 // ==========================================
 function App() {
-  const [gatePassed, setGatePassed] = useState(false);
+  // 2. UPDATED: Read from sessionStorage so Gatekeeper doesn't show again on Back button
+  const [gatePassed, setGatePassed] = useState(() => {
+    return sessionStorage.getItem("gatePassed") === "true";
+  });
+  
   const [imageLoaded, setImageLoaded] = useState(false);
   const mainContentRef = useRef(null);
 
   const handleSelect = useCallback((mode) => {
     if (mode === "2d") {
       setGatePassed(true);
+      // Save state so page refreshes don't reset the gatekeeper
+      sessionStorage.setItem("gatePassed", "true");
     }
   }, []);
 
@@ -214,8 +213,7 @@ function App() {
         {/* MAIN EVENT PAGE */}
         <Route path="/EventPage" element={<EventPage />} />
 
-        {/* MISSING: INDIVIDUAL EVENT ROUTES */}
-        {/* These links are generated in EventPage.jsx. We redirect them to ComingSoon for now. */}
+        {/* INDIVIDUAL EVENT ROUTES */}
         <Route
           path="/events/:eventId"
           element={
@@ -225,15 +223,10 @@ function App() {
           }
         />
 
-        {/* MISSING: PEOPLE PAGE ROUTE */}
-        {/* Linked from the 'Explore More' button in People.jsx */}
+        {/* 3. UPDATED: PROPER REACT ROUTE FOR PEOPLE PAGE */}
         <Route
           path="/PeoplePage"
-          element={
-            <Suspense fallback={<div className="bg-black h-screen" />}>
-              <ComingSoon />
-            </Suspense>
-          }
+          element={<PeoplePage />}
         />
 
         {/* COMING SOON PAGE */}

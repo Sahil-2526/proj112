@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 const MENU_ITEMS = [
   { label: "HOME", id: "home", path: "/", kanji: "帰巣", chapter: "壱" },
   { label: "EVENTS", id: "events", path: "/EventPage", kanji: "祭事", chapter: "弐" },
-  { label: "PEOPLE", id: "people", path: "/ComingSoon", kanji: "一族", chapter: "参" },
+  { label: "PEOPLE", id: "people", path: "/PeoplePage", kanji: "一族", chapter: "参" },
   { label: "WORKSHOP", id: "workshop", path: "/ComingSoon", kanji: "工房", chapter: "四" },
   { label: "MERCHANDISE", id: "merchandise", path: "/ComingSoon", kanji: "商品", chapter: "五" },
 ];
