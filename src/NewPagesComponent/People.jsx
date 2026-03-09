@@ -6,11 +6,15 @@ import notFound from "../assets/sponsors/not-found.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const getImg = (name) => {
+  return new URL(`../assets/people/${name}`, import.meta.url).href;
+};
+
 const PEOPLE_DATA = [
-  { id: 1, kanji: "壱", name: "CHEIF GUEST", role: "Mr. X", image: notFound },
-  { id: 2, kanji: "弐", name: "DIRECTOR", role: "Prof. Krishnan Baskar", image: notFound },
-  { id: 3, kanji: "参", name: "REGISTRAR", role: "Dr Nongmeikapam Kishorjit Singh", image: notFound },
-  { id: 4, kanji: "四", name: "STUDENT AFFAIRS", role: "Dr. Akoijam Malemnganbi", image: notFound }
+  { id: 1, kanji: "壱", name: "CHEIF GUEST", role: "Mr. X", image:getImg("guest_image.webp") },
+  { id: 2, kanji: "弐", name: "DIRECTOR", role: "Prof. Krishnan Baskar", image:getImg("director.webp") },
+  { id: 3, kanji: "参", name: "REGISTRAR", role: "Dr Nongmeikapam Kishorjit Singh", image:  getImg("Kishorjit.webp")},
+  { id: 4, kanji: "四", name: "STUDENT AFFAIRS", role: "Dr. Akoijam Malemnganbi", image:getImg("Malemnganbi.webp") }
 ];
 
 const People = () => {
