@@ -1,3 +1,4 @@
+// src/App.jsx
 import React, {
   useState,
   useLayoutEffect,
@@ -25,7 +26,6 @@ import Footer from "./NewPagesComponent/Footer.jsx";
 
 // Separate Pages
 import EventPage from "./OtherPages/EventPage.jsx";
-// 1. ADDED IMPORT FOR PEOPLE PAGE
 import PeoplePage from "./OtherPages/PeoplePage.jsx"; 
 import NotFound from "./NewPagesComponent/NotFound.jsx";
 
@@ -91,7 +91,6 @@ const MainLanding = ({
     return () => ctx.revert();
   }, [gatePassed, location.pathname, setImageLoaded, mainContentRef]);
 
-  // Intercept the Gatekeeper selection
   const handleGateChoice = (mode) => {
     if (mode === "3d") {
       navigate("/ComingSoon");
@@ -104,7 +103,6 @@ const MainLanding = ({
 
   return (
     <div className="relative w-full min-h-screen bg-black overflow-x-hidden selection:bg-yellow-500 selection:text-black font-['Orbitron']">
-      {/* GLOBAL BACKGROUND */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
@@ -122,7 +120,6 @@ const MainLanding = ({
       >
         <Navbar />
 
-        {/* HOME SECTION */}
         <section
           id="home"
           className="w-full h-auto md:h-screen flex items-center justify-center pt-24 pb-0 md:py-0"
@@ -137,7 +134,6 @@ const MainLanding = ({
             </div>
           }
         >
-          {/* ABOUT SECTION */}
           <section
             id="about"
             className="w-full h-auto md:h-screen flex items-center justify-center pt-0 pb-0 md:py-0"
@@ -145,7 +141,6 @@ const MainLanding = ({
             <About />
           </section>
 
-          {/* EVENT SECTION */}
           <section
             id="event"
             className="w-full h-auto py-0 -mt-20 md:mt-0 md:mb-0 md:py-0"
@@ -153,7 +148,6 @@ const MainLanding = ({
             <Event />
           </section>
 
-          {/* PEOPLE SECTION */}
           <section
             id="people"
             className="w-full h-auto py-4 mt-20 md:mt-30 md:py-0"
@@ -161,7 +155,6 @@ const MainLanding = ({
             <People /> 
           </section>
 
-          {/* SPONSORS SECTION */}
           <section id="sponsors" className="w-full h-auto pt-0 pb-10 md:py-0">
             <Sponsors />
           </section>
@@ -177,9 +170,10 @@ const MainLanding = ({
 // ROOT APP COMPONENT
 // ==========================================
 function App() {
-  // 2. UPDATED: Read from sessionStorage so Gatekeeper doesn't show again on Back button
   const [gatePassed, setGatePassed] = useState(() => {
-    return sessionStorage.getItem("gatePassed") === "true";
+    // UPDATED: Automatically let search engine bots bypass the gatekeeper
+    const isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
+    return isBot || sessionStorage.getItem("gatePassed") === "true";
   });
   
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -188,7 +182,6 @@ function App() {
   const handleSelect = useCallback((mode) => {
     if (mode === "2d") {
       setGatePassed(true);
-      // Save state so page refreshes don't reset the gatekeeper
       sessionStorage.setItem("gatePassed", "true");
     }
   }, []);
@@ -210,10 +203,8 @@ function App() {
           }
         />
 
-        {/* MAIN EVENT PAGE */}
         <Route path="/EventPage" element={<EventPage />} />
 
-        {/* INDIVIDUAL EVENT ROUTES */}
         <Route
           path="/events/:eventId"
           element={
@@ -223,13 +214,11 @@ function App() {
           }
         />
 
-        {/* 3. UPDATED: PROPER REACT ROUTE FOR PEOPLE PAGE */}
         <Route
           path="/PeoplePage"
           element={<PeoplePage />}
         />
 
-        {/* COMING SOON PAGE */}
         <Route
           path="/ComingSoon"
           element={
@@ -245,7 +234,6 @@ function App() {
           }
         />
 
-        {/* FALLBACK: REDIRECT UNKNOWN ROUTES TO HOME */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
