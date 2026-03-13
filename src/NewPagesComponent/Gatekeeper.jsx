@@ -1,44 +1,53 @@
-// Gatekeeper.jsx
+// src/NewPagesComponent/Gatekeeper.jsx
 import React, { useState, useEffect } from 'react';
 import './Gatekeeper.css';
 import logo from "../assets/logo.png";
-import { href } from 'react-router-dom';
 
 const Gatekeeper = ({ onSelect }) => {
   const [timeLeft, setTimeLeft] = useState(10);
 
   useEffect(() => {
+    // 1. Immediate bypass for search engine crawlers (Googlebot, etc.)
+    const isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
+    if (isBot) {
+      onSelect('2d');
+      return;
+    }
+
     if (timeLeft === 0) {
       onSelect('2d');
       return;
     }
+
     const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
     return () => clearInterval(timer);
   }, [timeLeft, onSelect]);
 
   return (
-    /* Updated Class: 
-       - fixed inset-0: Locks to screen
-       - z-[200]: Highest possible index (above Menu's 160)
-       - bg-black: Ensures no transparency leakage
-    */
     <div className="manga-gate fixed inset-0 z-[200] bg-black overflow-hidden">
-      {/* Speed lines reused from your AnimeHero component */}
       <div className="speed-lines"></div>
 
       <div className="choice-stage">
-        {/* 3D / Anime Cover Side */}
-        <div className="manga-panel p-3d" onClick={() => window.location.href = 'https://ahouba3d.pages.dev/'}>
+        {/* 2. Changed 3D Panel to an actual <a> tag so crawlers can index the 3D site link */}
+        <a href="https://3d.ahouba.com/" className="manga-panel p-3d block cursor-pointer no-underline">
           <div className="panel-image anime-bg"></div>
           <div className="panel-overlay blue-tint"></div>
           <div className="panel-content">
             <h2 className="panel-text italic font-black">DIGITAL</h2>
-            <span className="sub-text font-mono tracking-widest">ENTER 3D WORLD</span>
+            <span className="sub-text font-mono tracking-widest text-white">ENTER 3D WORLD</span>
           </div>
-        </div>
+        </a>
 
         {/* 2D / Manga Cover Side */}
-        <div className="manga-panel p-2d" onClick={() => onSelect('2d')}>
+        <div
+          className="manga-panel p-2d cursor-pointer"
+          onClick={(e) => {
+            e.preventDefault();
+            onSelect('2d');
+          }}
+          role="button"
+          tabIndex={0}
+        >
           <div className="panel-image manga-bg"></div>
           <div className="panel-overlay orange-tint"></div>
           <div className="panel-content">
