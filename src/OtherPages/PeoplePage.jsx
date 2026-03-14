@@ -177,7 +177,8 @@ const TEAM_DATA = {
     cege: {
         heading: { name: "Cultural events and Guest reception team" },
         leader: { name: "Harshit Mishra", contact: "hars230101065@iiitmanipur.ac.in | +919628492644", photo: getImg("1065.webp") },
-        colead: [{ name: "Aditi Singh", role: "adit230101066@iiitmanipur.ac.in", photo: getImg("1066.webp") }],
+        colead: [{ name: "Aditi Singh", role: "adit230101066@iiitmanipur.ac.in", photo: getImg("1066.webp") },
+                { name: "Piyush prasad", role: "piyu230102065@iiitmanipur.ac.in",photo: getImg("2065.webp") },],
         members: [
             { name: "Alok Singh", role: "alok251074@iiitmanipur.ac.in" },
             { name: "Jhansi Rani Majhi", role: "jhansi255029@iiitmanipur.ac.in" },
@@ -186,7 +187,6 @@ const TEAM_DATA = {
             { name: "Ashok Godara", role: "asho240102009@iiitmanipur.ac.in" },
             { name: "Rachit Srivastava", role: "rach230101085@iiitmanipur.ac.in" },
             { name: "SINTU RAY", role: "Sint240104015@iiitmanipur.ac.in" },
-            { name: "Piyush prasad", role: "piyu30102065@iiitmanipur.ac.in" },
             { name: "Smruti Sudha Sahu", role: "smruti252037@iiitmanipur.ac.in" },
             { name: "Arunima Das", role: "arun230101011@iiitmanipur.ac.in" },
             { name: "Devika", role: "devi230101083@iiitmanipur.ac.in" },
@@ -211,6 +211,19 @@ const TEAM_DATA = {
             { name: "Shaurya Singh", role: "shaurya253074@iiitmanipur.ac.in" },
             { name: "Piyush yadav", role: "piyush253078@iiitmanipur.ac.in" },
             { name: "Ankit Yadav", role: "ankit254053@iiitmanipur.ac.in" }
+        ]
+    },
+  ct: {
+        heading: { name: "content Team" },
+        leader: { name: "Aabhash Mukherjee ", contact: "aabh230104005@iiitmanipur.ac.in | +919369435594", photo: getImg("4005.webp") },
+        colead: [
+            { name: "Anussha Yadav", role: "anus230102053@iiitmanipur.ac.in", photo: getImg("2053.webp") }
+        ],
+        members: [
+            { name: "Arpita Kumari", role: "arpi230102049@iiitmanipur.ac.in" },
+            { name: "Divyansh Rathore", role: "divy230103005@iiitmanipur.ac.in" },
+            { name: "Nishant Singh ", role: "nish240102070@iiitmanipur.ac.in" },
+            { name: "Ishan Narayan Shukla ", role: "ishan256022@iiitmanipur.ac.in" }
         ]
     },
     website: {
@@ -547,7 +560,7 @@ const PeoplePage = () => {
 
             {/* FIX: Removed the Tailwind 'hidden' class here! */}
             <footer className="people-footer">
-                <p>GRIFFITH DID EVERYTHING WRONG</p>
+                <p>Ambition comes with a price attached. Of course, that price comes too high if you die for nothing. The reward for ambition too great... is self-destruction!</p>
             </footer>
         </div>
     );
