@@ -297,7 +297,8 @@ const Sponsor = () => {
     return () => ctx.revert();
   }, []);
 
-  const sizeArtist = "w-[110px] h-[160px] sm:w-[180px] sm:h-[260px] md:w-[230px] md:h-[310px]";
+ // Increased widths for better image fitting
+const sizeArtist = "w-[140px] h-[160px] sm:w-[220px] sm:h-[260px] md:w-[280px] md:h-[310px]";
 
   return (
     <section ref={sectionRef} id="sponsors" className="relative w-full min-h-screen bg-[#0a0a0a]/30 overflow-hidden flex flex-col items-center py-20 md:py-32">
