@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Peoplepage.css';
-
+import gutsModel from '../assets/people/model/guts1.glb';
 // ==========================================
 // VITE ASSET HELPER FUNCTION
 // ==========================================
@@ -508,7 +508,7 @@ const PeoplePage = () => {
                     {activeTeamKey === 'website' && (
                         <div className="slider-container">
                             <div className="center-model">
-                                <model-viewer src={getImg('model/guts1.glb')} autoplay animation-name="*" disable-zoom interaction-prompt="none" camera-orbit="-10deg 90deg 105%" camera-controls></model-viewer>
+                                <model-viewer src={gutsModel} autoplay animation-name="*" disable-zoom interaction-prompt="none" camera-orbit="-10deg 90deg 105%" camera-controls></model-viewer>
                             </div>
                             <div className="slider" ref={sliderRef} style={{ '--quantity': activeTeam.members.length }}>
                                 {activeTeam.members.map((m, idx) => (
