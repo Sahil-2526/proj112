@@ -18,7 +18,7 @@ const CARDS_DATA = [
   { title: "chief guest", name: "Surrounded by the faces of the damned", email: "waiting for the feast to begin.", bg: getImg("guest_image.webp") },
   { title: "registrar", name: "Dr Nongmeikapam Kishorjit Singh", email: "kishorjit@iiitmanipur.ac.in", bg: getImg("Kishorjit.webp") },
   { title: "student affairs", name: "Dr. Akoijam Malemnganbi", email: "akoijam@iiitmanipur.ac.in", bg: getImg("Malemnganbi.webp") },
-  { title: "Organizing Secretary", name: "S Naveen", email: "snav230102026@iiitmanipur.ac.in", bg: getImg("2026.webp") },
+  { title: "Organizing Secretary", name: "S Naveen", email: "snav230102026@iiitmanipur.ac.in", bg: getImg("2026.png") },
   { title: "hostel affairs", name: "Aman Sen", email: "aman230101026@iiitmanipur.ac.in", bg: getImg("1026.webp") },
   { title: "sports secretary", name: "Muhammad Nehal", email: "muha230101048@iiitmanipur.ac.in", bg: getImg("1048.webp") },
   { title: "technical secretary", name: "Puneet Kumar", email: "pune230101025@iiitmanipur.ac.in", bg: getImg("1025.webp") },
