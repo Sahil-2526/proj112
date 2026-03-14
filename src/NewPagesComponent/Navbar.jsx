@@ -88,9 +88,11 @@ const Navbar = () => {
 
         {/* Branding Area - Hidden on phone to give full width to scrollable nav */}
         <div ref={brandingRef} className="hidden md:flex items-center gap-4 md:gap-6 group cursor-pointer overflow-hidden h-full mr-4 md:mr-8 shrink-0">
-          <div className="relative w-10 h-10 md:w-14 md:h-14 bg-orange-700 border-2 md:border-4 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_white] md:shadow-[4px_4px_0px_0px_white] z-20 group-hover:bg-white group-hover:shadow-[4px_4px_0px_0px_#b91c1c] transition-all duration-300">
+          
+          {/* UPDATED: This is now an anchor tag that redirects to /3d */}
+          <a href="https://3d.ahouba.com/" className="relative w-10 h-10 md:w-14 md:h-14 bg-orange-700 border-2 md:border-4 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_white] md:shadow-[4px_4px_0px_0px_white] z-20 group-hover:bg-white group-hover:shadow-[4px_4px_0px_0px_#b91c1c] transition-all duration-300">
             <span className="text-white group-hover:text-black font-serif font-black text-xl md:text-3xl select-none italic">秘</span>
-          </div>
+          </a>
           
           <div className="hidden lg:block italic z-10 whitespace-nowrap">
             <h1 className="text-4xl font-black text-white tracking-tighter leading-none uppercase">Ahouba</h1>

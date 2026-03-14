@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 // 🎨 ARTIST OF HONOR DATA (Manual Array)
 // ==========================================
 const ARTISTS_DATA = [
-  { id: 'art-1', name: 'MEEWAKCHING', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-1', name: 'MEEWAKCHING', image: getImg('meewakching.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
   { id: 'art-2', name: 'SORRI SENJAM', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
   { id: 'art-3', name: 'BENITA', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
   { id: 'art-4', name: 'YARSINCHANU', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
