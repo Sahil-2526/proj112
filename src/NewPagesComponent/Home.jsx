@@ -7,6 +7,10 @@ import LaptopBg from '../assets/hero_section.svg?react';
 import TabletBg from '../assets/tablet_hero_section.svg?react';
 import PhoneBg from '../assets/phone_hero_section.svg?react';
 
+// IMPORT IMAGES
+import MangaTypography from '../assets/typo.png';
+import LogoImg from '../assets/logo.png'; 
+
 const Home = () => {
   const containerRef = useRef(null);
   const navigate = useNavigate();
@@ -24,6 +28,12 @@ const Home = () => {
         { scale: 2, opacity: 0, rotation: 45 },
         { scale: 1, opacity: 0.8, rotation: -12, duration: 0.4, ease: "elastic.out(1, 0.5)" },
         "-=0.2"
+      )
+      // Animate the logo sliding in slightly from the LEFT
+      .fromTo(".bg-logo-corner",
+        { x: -50, opacity: 0 },
+        { x: 0, opacity: 0.4, duration: 1.5, ease: "power3.out" },
+        0
       );
 
     }, containerRef);
@@ -47,6 +57,15 @@ const Home = () => {
       className="relative w-full h-[50vh] md:h-screen overflow-hidden flex items-center justify-center" 
     >
       
+      {/* SHIFTED: LOGO PUSHED FURTHER DOWN ON TABLET (md:top-32) */}
+      <div className="hidden min-[530px]:block bg-logo-corner absolute top-20 left-6 md:top-52 md:left-12 lg:top-36 lg:left-18 z-10 pointer-events-none mix-blend-screen opacity-40">
+        <img 
+          src={LogoImg} 
+          alt="Ahouba Logo" 
+          className="h-[45px] md:h-[75px] lg:h-[95px] object-contain drop-shadow-2xl"
+        />
+      </div>
+
       {/* MANGA MISSION DOSSIER */}
       <div className="absolute z-20 flex flex-col items-start justify-center text-left pointer-events-none select-none
                       w-[65%] top-[42%] left-[52%] -translate-x-1/2 -translate-y-1/2
@@ -54,7 +73,7 @@ const Home = () => {
                       lg:w-[40%] lg:top-[48%]">
         
         {/* HEADER DATA */}
-        <div className="mission-data flex items-center justify-between w-full border-b-2 border-black/10 pb-0 mb-4 pt-10">
+        <div className="mission-data flex items-center justify-between w-full border-b-2 border-black/10 pb-0 mb-2 pt-10">
            <div className="flex flex-col">
               <span className="text-[8px] md:text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-widest">
                 Mission ID: <span className="text-orange-700">2026-AHB</span>
@@ -70,36 +89,33 @@ const Home = () => {
            </div>
         </div>
 
-        {/* MAIN TITLE */}
-        <h1 className="mission-data text-4xl md:text-6xl lg:text-6xl font-black  tracking-tighter text-black leading-[0.85] mix-blend-multiply">
-          PROJECT <br/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-red-600">AHOUBA</span>
-        </h1>
+        {/* TYPOGRAPHY IMAGE - Sitting alone again with proper margins */}
+        <img 
+          src={MangaTypography} 
+          alt="Ahouba Typography" 
+          className="mission-data w-full max-w-[180px] md:max-w-[280px] lg:max-w-[320px] object-contain mt-4 mb-1 md:mt-6 md:mb-2 mix-blend-multiply drop-shadow-xl"
+        />
         
         {/* SUBTITLE */}
-        <div className="mission-data flex items-center gap-3 mt-3">
+        <div className="mission-data flex items-center gap-3 relative z-10">
            <div className="bg-black text-white text-[8px] md:text-[10px] font-bold px-2 py-0.5 uppercase skew-x-[-10deg]">
              Target: IIITM
            </div>
            <span className="text-xs md:text-sm font-black text-zinc-400 writing-vertical-lr">
              覚醒
            </span>
-           <p className="text-[8px] md:text-xs font-bold text-zinc-500 uppercase tracking-wide max-w-[200px] leading-tight">
+           <p className="text-[8px] md:text-[10px] font-bold text-zinc-500 uppercase tracking-wide max-w-[200px] leading-tight">
              Initiate sequence for the ultimate technical convergence.
            </p>
         </div>
 
         {/* --- INITIALIZE BUTTON --- */}
-        <div className="mission-data mt-6 relative group pointer-events-auto cursor-pointer inline-block">
-          <div className="absolute inset-0 bg-black translate-x-1 translate-y-1 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div className="mission-data mt-3 md:mt-4 relative group pointer-events-auto cursor-pointer inline-block z-10">
+          <div className="absolute inset-0 bg-black translate-x-1 translate-y-1 transition-transform group-hover:translate-x-1.5 group-hover:translate-y-1.5"></div>
           
           <button 
-            /* CRITICAL FIX: 
-               We navigate to the URL path defined in your Router ('/events'), 
-               NOT the file path ('../OtherPages/EventPage').
-            */
             onClick={() => navigate('/EventPage')}
-            className="relative px-6 py-2 md:px-10 md:py-3 bg-orange-700 text-white font-black italic text-xs md:text-lg uppercase tracking-widest border-2 border-black hover:bg-white hover:text-orange-700 transition-colors duration-300 flex items-center gap-2 overflow-hidden"
+            className="relative px-5 py-2 md:px-8 md:py-2.5 bg-orange-700 text-white font-black italic text-[10px] md:text-base uppercase tracking-widest border-2 border-black hover:bg-white hover:text-orange-700 transition-colors duration-300 flex items-center gap-2 overflow-hidden"
           >
              <div className="absolute inset-0 bg-white translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 mix-blend-difference"></div>
              
@@ -108,9 +124,9 @@ const Home = () => {
           </button>
         </div>
 
-        <div className="stamp-seal absolute -right-4 top-10 md:-right-10 md:top-12 border-4 border-red-600/30 text-red-600/30 rounded-full w-20 h-20 md:w-28 md:h-28 flex items-center justify-center -rotate-12 pointer-events-none mix-blend-multiply">
+        <div className="stamp-seal absolute -right-4 top-10 md:-right-10 md:top-12 border-4 border-red-600/30 text-red-600/30 rounded-full w-20 h-20 md:w-28 md:h-28 flex items-center justify-center -rotate-12 pointer-events-none mix-blend-multiply z-10">
            <div className="border border-red-600/30 rounded-full w-[90%] h-[90%] flex items-center justify-center">
-              <span className="font-black text-[10px] md:text-xs uppercase tracking-widest opacity-80 animate-pulse">
+              <span className="font-black text-[10px] md:text-xs uppercase tracking-widest opacity-80 animate-pulse text-center">
                 S-Rank <br/> Only
               </span>
            </div>
