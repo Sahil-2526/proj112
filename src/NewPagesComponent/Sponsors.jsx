@@ -140,8 +140,8 @@ const SPONSOR_LAYOUT = [
       {
         title: "OTHER SPONSORS",
         sponsors: [
-          { id: 'b1', name: 'WOW MOMOS', image: '', kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'b2', name: 'DOMINOS', image: '', kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b1', name: 'WOW MOMOS', image: getImg('wowmomos.jpeg'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b2', name: 'DOMINOS', image: getImg('dominos.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b3', name: 'MI 4', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b4', name: 'GLOBLIZ', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b5', name: 'CODE XP', image: getImg('codexp.png'), kanji: '協', websiteLink: '', mapLink: '' },
@@ -150,7 +150,7 @@ const SPONSOR_LAYOUT = [
           { id: 'b8', name: 'HOMELY', image: getImg('homely.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b9', name: 'DHS', image: getImg('dhs.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b10', name: 'RISHAB', image: '', kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'b11', name: 'BALAJI', image: '', kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b11', name: 'BALAJI', image: getImg('balaji.webp'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b12', name: 'R&A ENTERPRISES', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b13', name: 'USHA ENTERPRISES', image: '', kanji: '協', websiteLink: '', mapLink: '' },
         ]
