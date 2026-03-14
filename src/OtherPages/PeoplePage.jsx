@@ -75,7 +75,7 @@ const TEAM_DATA = {
             { name: "Apurva Chandulalsa Dhalkari", role: "apurva253049@iiitmanipur.ac.in" },
             { name: "shaloni Gupta", role: "shaloni254020@iiitmanipur.ac.in" },
             { name: "Abhinav jha", role: "abhinav254028@iiitmanipur.ac.in" },
-            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in" },
+            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in", photo: getImg("1090.webp") },
             { name: "Kushaljeet Singh Arora", role: "kush230101035@iiitmanipur.ac.in" }
         ]
     },
@@ -183,7 +183,7 @@ const TEAM_DATA = {
             { name: "Alok Singh", role: "alok251074@iiitmanipur.ac.in" },
             { name: "Jhansi Rani Majhi", role: "jhansi255029@iiitmanipur.ac.in" },
             { name: "RISHU RAJ", role: "rish240102028@iiitmanipur.ac.in" },
-            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in" },
+            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in", photo: getImg("1090.webp") },
             { name: "Ashok Godara", role: "asho240102009@iiitmanipur.ac.in" },
             { name: "Rachit Srivastava", role: "rach230101085@iiitmanipur.ac.in" },
             { name: "SINTU RAY", role: "Sint240104015@iiitmanipur.ac.in" },
@@ -276,10 +276,9 @@ const ProfileCard = ({ data }) => {
     };
 
     return (
-        // FIX: Removed the Tailwind 'hidden' class here!
         <div className="card-wrapper">
             <div ref={cardRef} className="profile-card" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onMouseEnter={handleMouseEnter}>
-                <div className="card-bg" style={{ backgroundImage: `url(${data.bg})` }}></div>
+                <div className="card-bg" style={{ backgroundImage: `url(${data.bg})`, objectFit: 'cover' }}></div>
                 <div className="card-sheen"></div>
                 <div className="card-border-details"></div>
                 <div className="card-content">
@@ -484,7 +483,6 @@ const PeoplePage = () => {
                 </div>
 
                 {/* Team Section */}
-                {/* FIX: Removed the Tailwind 'hidden' class here! */}
                 <div className="team-section-wrapper">
                     <div className="team-section">
                         <div className="team-title">Band of the Hawks</div>
@@ -529,7 +527,7 @@ const PeoplePage = () => {
                         <div className="members-grid">
                             {activeTeam.leader && (
                                 <div className="leader-banner">
-                                    <img src={activeTeam.leader.photo || getImg('default-avatar.jpg')} className="leader-photo" alt="" />
+                                    <img src={activeTeam.leader.photo || getImg('default-avatar.jpg')} className="leader-photo" alt="" style={{ objectFit: 'cover' }} />
                                     <div>
                                         <h3>LEADER: {activeTeam.leader.name}</h3>
                                         <div className="leader-contact">CONTACT: {activeTeam.leader.contact}</div>
@@ -538,7 +536,7 @@ const PeoplePage = () => {
                             )}
                             {activeTeam.colead && activeTeam.colead.map((k, idx) => (
                                 <div key={idx} className="leader-banner">
-                                    <img src={k.photo || getImg('default-avatar.jpg')} className="leader-photo" alt="" />
+                                    <img src={k.photo || getImg('default-avatar.jpg')} className="leader-photo" alt="" style={{ objectFit: 'cover' }} />
                                     <div>
                                         <h4>CO-LEAD: {k.name}</h4>
                                         <div className="leader-contact">CONTACT: {k.role}</div>
@@ -546,7 +544,14 @@ const PeoplePage = () => {
                                 </div>
                             ))}
                             {activeTeam.members && activeTeam.members.map((m, idx) => (
-                                <div key={idx} className="member-row">
+                                <div key={idx} className="member-row" style={{ display: 'flex', alignItems: 'center' }}>
+                                    {m.photo && (
+                                        <img 
+                                            src={m.photo} 
+                                            alt={m.name} 
+                                            style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', marginRight: '15px', border: '1px solid #ea580c' }} 
+                                        />
+                                    )}
                                     <div className="member-info">
                                         <span className="member-name">{m.name}</span><br />
                                         <span className="member-role">{m.role}</span>
@@ -558,7 +563,6 @@ const PeoplePage = () => {
                 </div>
             </div>
 
-            {/* FIX: Removed the Tailwind 'hidden' class here! */}
             <footer className="people-footer">
                 <p>Ambition comes with a price attached. Of course, that price comes too high if you die for nothing. The reward for ambition too great... is self-destruction!</p>
             </footer>
