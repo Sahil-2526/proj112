@@ -150,7 +150,7 @@ const SPONSOR_LAYOUT = [
           { id: 'b8', name: 'HOMELY', image: getImg('homely.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b9', name: 'DHS', image: getImg('dhs.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b10', name: 'RISHAB', image: '', kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'b11', name: 'BALAJI', image: getImg('balaji.webp'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b11', name: 'BALAJI', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b12', name: 'R&A ENTERPRISES', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b13', name: 'USHA ENTERPRISES', image: '', kanji: '協', websiteLink: '', mapLink: '' },
         ]
