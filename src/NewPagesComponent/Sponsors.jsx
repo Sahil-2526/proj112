@@ -160,7 +160,7 @@ const SPONSOR_LAYOUT = [
 ];
 
 // --- VERTICAL ARTIST CARD ---
-const ArtistCard = ({ artist, containerClass }) => {
+const ArtistCard = ({ artist, containerClass }) => {  
   const handleCardClick = () => {
     if (artist.websiteLink) window.open(artist.websiteLink, "_blank", "noopener,noreferrer");
     else if (artist.mapLink) window.open(artist.mapLink, "_blank", "noopener,noreferrer");
