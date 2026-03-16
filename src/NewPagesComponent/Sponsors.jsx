@@ -58,7 +58,7 @@ const SPONSOR_LAYOUT = [
       {
         title: "PLATINUM SPONSOR",
         sponsors: [
-          { id: 'p1', name: 'MPHC', image: getImg('mphc.webp'), kanji: '金', websiteLink: '', mapLink: '' }
+          { id: 'p1', name: 'MPHC', image: getImg('mphc.jpg'), kanji: '金', websiteLink: '', mapLink: '' }
         ]
       }
     ]
@@ -102,7 +102,7 @@ const SPONSOR_LAYOUT = [
       {
         title: "RECOGNIZED SPONSORS",
         sponsors: [
-          { id: 'g1', name: 'SOCIAL MADHYAM', image: '', kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'g1', name: 'SOCIAL MADHYAM', image: getImg('social-madhyam.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'g2', name: 'TOKYO EATS\n(Theme follower)', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'g3', name: 'MANGA STALL\n(Book & Comics)', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'g4', name: 'UNACCO\n(Associate + Recognized)\nInstitute Partner', image: getImg('unacco.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
@@ -140,13 +140,13 @@ const SPONSOR_LAYOUT = [
       {
         title: "OTHER SPONSORS",
         sponsors: [
-          { id: 'b1', name: 'WOW MOMOS', image: getImg('wowmomos.jpeg'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b1', name: 'WOW MOMOS', image: getImg('wowmomos.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b2', name: 'DOMINOS', image: getImg('dominos.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b3', name: 'MI 4', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b4', name: 'GLOBLIZ', image: '', kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b5', name: 'CODE XP', image: getImg('codexp.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b6', name: 'CANARA', image: getImg('canara.png'), kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'b7', name: 'ICICI', image: getImg('icici.png'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'b7', name: 'ICICI', image: getImg('icici.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b8', name: 'HOMELY', image: getImg('homely.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b9', name: 'DHS', image: getImg('dhs.png'), kanji: '協', websiteLink: '', mapLink: '' },
           { id: 'b10', name: 'RISHAB', image: '', kanji: '協', websiteLink: '', mapLink: '' },
