@@ -62,7 +62,7 @@ const Home = () => {
         <img 
           src={LogoImg} 
           alt="Ahouba Logo" 
-          className="h-[45px] md:h-[75px] lg:h-[95px] object-contain drop-shadow-2xl"
+          className="h-[45px] md:h-[75px] lg:h-[95px] left-[50px] object-contain drop-shadow-2xl"
         />
       </div>
 
