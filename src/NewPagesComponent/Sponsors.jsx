@@ -16,11 +16,11 @@ gsap.registerPlugin(ScrollTrigger);
 // ==========================================
 const ARTISTS_DATA = [
   { id: 'art-1', name: 'MEEWAKCHING', image: getArtistImg('meewakching.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-2', name: 'SORRI SENJAM', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-3', name: 'BENITA', image: getArtistImg('benita.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-4', name: 'YARSIN CHANU', image: getArtistImg('yarshin.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-5', name: 'VAANI BHASIN', image: getArtistImg('vaani.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-6', name: 'DJ TASHA', image: getArtistImg('tasha.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-2', name: 'VAANI BHASIN', image: getArtistImg('vaani.jpg'), kanji: '芸', websiteLink: '', mapLink: ''},
+  { id: 'art-3', name: 'DJ TASHA', image: getArtistImg('tasha.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-4', name: 'SORRI SENJAM', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-5', name: 'BENITA', image: getArtistImg('benita.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-6', name: 'YARSIN CHANU', image: getArtistImg('yarshin.jpg'), kanji: '芸', websiteLink: '', mapLink: '', zoomClass: 'scale-[1.6] group-hover:scale-[1.7]' },
   { id: 'art-7', name: 'INNOCENT EYES', image: '', kanji: '芸', websiteLink: '', mapLink: '' }
 ];
 
@@ -170,6 +170,8 @@ const ArtistCard = ({ artist, containerClass }) => {
   };
 
   const nameParts = artist.name.split('\n');
+  
+  const imgScaleClass = artist.zoomClass || "scale-100 group-hover:scale-[1.10]";
 
   return (
     <div 
@@ -183,12 +185,13 @@ const ArtistCard = ({ artist, containerClass }) => {
          <img 
            src={artist.image} 
            alt={artist.name}
-           className="w-full h-full object-cover opacity-90 filter grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.10]"
+           className={`w-full h-full object-cover opacity-90 filter grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0 ${imgScaleClass}`}
          />
          <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_2px,rgba(249,115,22,0.1)_2px,rgba(249,115,22,0.1)_4px)] opacity-50 pointer-events-none group-hover:opacity-20 transition-opacity duration-500" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-50 via-slate-50/60 to-transparent z-0 pointer-events-none" />
+      {/* DECREASED GRADIENT */}
+      <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-slate-50/90 via-slate-50/30 to-transparent z-0 pointer-events-none" />
 
       <div className="absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-5 pointer-events-none">
           <div className="flex justify-between items-start flex-row-reverse">
@@ -239,24 +242,27 @@ const SponsorCard = ({ sponsor, containerClass }) => {
          <img 
            src={sponsor.image} 
            alt={sponsor.name}
-           className="w-full h-full object-contain p-2 sm:p-4 md:p-6 opacity-60 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110"
+           className="w-full h-full object-contain p-2 sm:p-4 md:p-6 opacity-60 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110 scale-[1.3] group-hover:scale-[1.4]"
          />
          <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.8)_50%)] bg-[length:100%_4px] opacity-40 pointer-events-none group-hover:opacity-10" />
       </div>
 
+      {/* DECREASED GRADIENT */}
+      <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-slate-50/90 via-slate-50/30 to-transparent z-0 pointer-events-none" />
+
       <div className="absolute inset-0 z-10 flex flex-col justify-between p-2 sm:p-3 md:p-5 pointer-events-none">
           <div className="flex justify-between items-start">
-              <span className="text-sm sm:text-2xl md:text-3xl font-black text-white/20 group-hover:text-white transition-colors duration-300">{sponsor.kanji}</span>
-              <div className="border border-white/30 px-1 md:px-2 py-0.5 md:py-1 bg-black/50 transition-colors duration-300 group-hover:border-green-400 group-hover:bg-green-900/30">
+              <span className="text-sm sm:text-2xl md:text-3xl font-black text-slate-800/60 group-hover:text-orange-500 transition-colors duration-300">{sponsor.kanji}</span>
+              <div className="border border-white/30 px-1 md:px-2 py-0.5 md:py-1 bg-black/50 transition-colors duration-300 group-hover:border-orange-500 group-hover:bg-orange-500">
                   <div className="relative overflow-hidden h-[6px] sm:h-[10px] w-[30px] sm:w-[45px] md:w-[60px] flex items-center justify-center">
-                      <span className="absolute text-[4px] md:text-[8px] font-mono text-white/70 uppercase tracking-widest transition-transform duration-300 group-hover:-translate-y-full">Sys.Locked</span>
-                      <span className="absolute text-[4px] md:text-[8px] font-mono text-green-400 font-bold uppercase tracking-widest translate-y-full transition-transform duration-300 group-hover:translate-y-0 group-hover:drop-shadow-[0_0_5px_rgba(74,222,128,0.8)]">Sys.Unlocked</span>
+                      <span className="absolute text-[4px] md:text-[8px] font-mono text-slate-800 font-bold uppercase tracking-widest transition-transform duration-300 group-hover:-translate-y-full">SYS.LCK</span>
+                      <span className="absolute text-[4px] md:text-[8px] font-mono text-white font-black uppercase tracking-widest translate-y-full transition-transform duration-300 group-hover:translate-y-0">SYS.UNL</span>
                   </div>
               </div>
           </div>
           <div className="relative">
-              <div className="w-4 sm:w-8 h-[2px] sm:h-1 bg-white/50 mb-1 md:mb-2 transition-all duration-300 group-hover:w-full group-hover:bg-green-400 group-hover:shadow-[0_0_10px_rgba(74,222,128,0.5)]" />
-              <h3 className="text-[13px] sm:text-[15px] md:text-[16px] font-black italic text-white uppercase leading-tight tracking-tight mix-blend-difference group-hover:translate-x-2 transition-transform duration-300 whitespace-pre-wrap">
+              <div className="w-4 sm:w-8 h-[2px] sm:h-[3px] bg-slate-900 mb-1 md:mb-2 transition-all duration-300 group-hover:w-full group-hover:bg-orange-500 group-hover:shadow-none" />
+              <h3 className="text-[13px] sm:text-[15px] md:text-[16px] font-black italic text-black uppercase leading-tight tracking-tight drop-shadow-sm group-hover:translate-x-2 transition-transform duration-300 whitespace-pre-wrap">
                 {nameParts[0]}
                 {nameParts.length > 1 && (
                   <span className="hidden sm:inline">
@@ -300,24 +306,12 @@ const Sponsor = () => {
     return () => ctx.revert();
   }, []);
 
- // Increased widths for better image fitting
-const sizeArtist = "w-[140px] h-[160px] sm:w-[220px] sm:h-[260px] md:w-[280px] md:h-[310px]";
+  const sizeArtist = "w-[140px] h-[160px] sm:w-[220px] sm:h-[260px] md:w-[280px] md:h-[310px]";
 
   return (
     <section ref={sectionRef} id="sponsors" className="relative w-full min-h-screen bg-[#0a0a0a]/30 overflow-hidden flex flex-col items-center py-20 md:py-32">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent" />
       
-      <div className="section-title relative z-20 text-center mb-10 md:mb-16 pointer-events-none select-none">
-        <h2 className="text-3xl sm:text-5xl md:text-7xl font-black italic text-white uppercase tracking-tighter leading-none mix-blend-difference">ARTIST OF HONOR</h2>
-        <div className="w-full h-1 md:h-2 bg-white mt-2 skew-x-[-20deg]" />
-      </div>
-
-      <div className="relative z-10 w-full px-2 md:px-4 flex flex-wrap justify-center gap-4 md:gap-8 pb-32">
-        {ARTISTS_DATA.map(artist => (
-          <ArtistCard key={artist.id} artist={artist} containerClass={sizeArtist} />
-        ))}
-      </div>
-
       <div className="section-title relative z-20 text-center mb-16 md:mb-20 pointer-events-none select-none">
         <h2 className="text-3xl sm:text-5xl md:text-8xl font-black italic text-white uppercase tracking-tighter leading-none mix-blend-difference">SPONSORS</h2>
         <div className="w-full h-2 bg-white mt-2 skew-x-[-20deg]" />
@@ -339,6 +333,18 @@ const sizeArtist = "w-[140px] h-[160px] sm:w-[220px] sm:h-[260px] md:w-[280px] m
           </div>
         ))}
       </div>
+
+      <div className="section-title relative z-20 text-center mt-20 md:mt-32 mb-10 md:mb-16 pointer-events-none select-none">
+        <h2 className="text-3xl sm:text-5xl md:text-7xl font-black italic text-white uppercase tracking-tighter leading-none mix-blend-difference">ARTIST OF HONOR</h2>
+        <div className="w-full h-1 md:h-2 bg-white mt-2 skew-x-[-20deg]" />
+      </div>
+
+      <div className="relative z-10 w-full px-2 md:px-4 flex flex-wrap justify-center gap-4 md:gap-8 pb-32">
+        {ARTISTS_DATA.map(artist => (
+          <ArtistCard key={artist.id} artist={artist} containerClass={sizeArtist} />
+        ))}
+      </div>
+
     </section>
   );
 };
