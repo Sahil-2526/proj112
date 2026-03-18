@@ -183,7 +183,7 @@ const TEAM_DATA = {
             { name: "Alok Singh", role: "alok251074@iiitmanipur.ac.in" },
             { name: "Jhansi Rani Majhi", role: "jhansi255029@iiitmanipur.ac.in" },
             { name: "RISHU RAJ", role: "rish240102028@iiitmanipur.ac.in" },
-            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in", photo: getImg("1090.webp") },
+            { name: "Keshav Israni", role: "kesh230101090@iiitmanipur.ac.in"},
             { name: "Ashok Godara", role: "asho240102009@iiitmanipur.ac.in" },
             { name: "Rachit Srivastava", role: "rach230101085@iiitmanipur.ac.in" },
             { name: "SINTU RAY", role: "Sint240104015@iiitmanipur.ac.in" },
