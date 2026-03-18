@@ -5,6 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const getImg = (name) => {
   return new URL(`../assets/sponsors/${name}`, import.meta.url).href;
 };
+const getArtistImg = (name) => {
+  return new URL(`../assets/sponsors/artist/${name}`, import.meta.url).href;
+};
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,12 +15,12 @@ gsap.registerPlugin(ScrollTrigger);
 // 🎨 ARTIST OF HONOR DATA (Manual Array)
 // ==========================================
 const ARTISTS_DATA = [
-  { id: 'art-1', name: 'MEEWAKCHING', image: getImg('meewakching.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-1', name: 'MEEWAKCHING', image: getArtistImg('meewakching.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
   { id: 'art-2', name: 'SORRI SENJAM', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-3', name: 'BENITA', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-4', name: 'YARSINCHANU', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-5', name: 'VAANI BHASIN', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
-  { id: 'art-6', name: 'DJ TASHA', image: '', kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-3', name: 'BENITA', image: getArtistImg('benita.webp'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-4', name: 'YARSIN CHANU', image: getArtistImg('yarshin.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-5', name: 'VAANI BHASIN', image: getArtistImg('vaani.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
+  { id: 'art-6', name: 'DJ TASHA', image: getArtistImg('tasha.jpg'), kanji: '芸', websiteLink: '', mapLink: '' },
   { id: 'art-7', name: 'INNOCENT EYES', image: '', kanji: '芸', websiteLink: '', mapLink: '' }
 ];
 
