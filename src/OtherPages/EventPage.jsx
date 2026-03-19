@@ -35,20 +35,19 @@ const RAW_EVENT_DATA = [
   { id: 20, nodeId: "21", chapter: "EVENT 21", title: "ROBO RACE", link: "https://unstop.com/competitions/velocity-shinkansen-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644256", category: "TECHNICAL" },
   { id: 21, nodeId: "22", chapter: "EVENT 22", title: "CIRCUIT DESIGN", link: "https://unstop.com/competitions/design-no-jutsu-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647690", category: "TECHNICAL" },
   { id: 22, nodeId: "23", chapter: "EVENT 23", title: "PCB DESIGN", link: "https://unstop.com/competitions/board-forgemaster-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644262", category: "TECHNICAL" },
-  { id: 23, nodeId: "24", chapter: "EVENT 24", title: "DRONE RACE", link: "https://unstop.com/competitions/sky-hunters-drone-assembly-race-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644271", category: "TECHNICAL" },
-  { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SUMO FIGHT", link: "", category: "TECHNICAL" },
-  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SCRAP TECH", link: "https://unstop.com/competitions/reforge-innovation-scrap-cum-innovation-tech-expo-ahouba-30-indian-institute-of-information-technology-iiit-1647272", category: "TECHNICAL" },
+  { id: 23, nodeId: "24", chapter: "EVENT 24", title: "SUMO FIGHT", link: "", category: "TECHNICAL" },
+  { id: 24, nodeId: "25", chapter: "EVENT 25", title: "SCRAP TECH", link: "https://unstop.com/competitions/reforge-innovation-scrap-cum-innovation-tech-expo-ahouba-30-indian-institute-of-information-technology-iiit-1647272", category: "TECHNICAL" },
 
   // --- CULTURAL EVENTS ---
-  { id: 26, nodeId: "27", chapter: "EVENT 27", title: "SOLO DANCE\n(IIITM)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647221", category: "CULTURAL" },
-  { id: 27, nodeId: "28", chapter: "EVENT 28", title: "SOLO DANCE\n(OPEN)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647007", category: "CULTURAL" },
-  { id: 28, nodeId: "29", chapter: "EVENT 29", title: "GROUP DANCE\n(IIITM)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647022", category: "CULTURAL" },
-  { id: 29, nodeId: "30", chapter: "EVENT 30", title: "GROUP DANCE\n(OPEN)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643535", category: "CULTURAL" },
-  { id: 30, nodeId: "31", chapter: "EVENT 31", title: "SINGING", link: "https://unstop.com/events/singing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647204", category: "CULTURAL" },
-  { id: 31, nodeId: "32", chapter: "EVENT 32", title: "DRAWING", link: "https://unstop.com/events/drawing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647048", category: "CULTURAL" },
-  { id: 32, nodeId: "33", chapter: "EVENT 33", title: "DEBATE", link: "https://unstop.com/events/debate-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647033", category: "CULTURAL" },
-  { id: 33, nodeId: "34", chapter: "EVENT 34", title: "COSPLAY", link: "https://unstop.com/events/cosplay-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644312", category: "CULTURAL" },
-  { id: 34, nodeId: "35", chapter: "EVENT 35", title: "POETRY", link: "https://unstop.com/events/poetry-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644298", category: "CULTURAL" },
+  { id: 25, nodeId: "26", chapter: "EVENT 26", title: "SOLO DANCE\n(IIITM)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647221", category: "CULTURAL" },
+  { id: 26, nodeId: "27", chapter: "EVENT 27", title: "SOLO DANCE\n(OPEN)", link: "https://unstop.com/events/solo-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647007", category: "CULTURAL" },
+  { id: 27, nodeId: "28", chapter: "EVENT 28", title: "GROUP DANCE\n(IIITM)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647022", category: "CULTURAL" },
+  { id: 28, nodeId: "29", chapter: "EVENT 29", title: "GROUP DANCE\n(OPEN)", link: "https://unstop.com/events/group-dance-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1643535", category: "CULTURAL" },
+  { id: 29, nodeId: "30", chapter: "EVENT 30", title: "SINGING", link: "https://unstop.com/events/singing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647204", category: "CULTURAL" },
+  { id: 30, nodeId: "31", chapter: "EVENT 31", title: "DRAWING", link: "https://unstop.com/events/drawing-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647048", category: "CULTURAL" },
+  { id: 31, nodeId: "32", chapter: "EVENT 32", title: "DEBATE", link: "https://unstop.com/events/debate-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1647033", category: "CULTURAL" },
+  { id: 32, nodeId: "33", chapter: "EVENT 33", title: "COSPLAY", link: "https://unstop.com/events/cosplay-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644312", category: "CULTURAL" },
+  { id: 33, nodeId: "34", chapter: "EVENT 34", title: "POETRY", link: "https://unstop.com/events/poetry-competition-ahouba-30-indian-institute-of-information-technology-iiit-senapati-manipur-1644298", category: "CULTURAL" },
 ];
 
 const EVENT_DATA = RAW_EVENT_DATA.map((event, index) => ({
@@ -327,4 +326,4 @@ const EventPage = () => {
   );
 };
 
-export default EventPage;
+export default EventPage; 

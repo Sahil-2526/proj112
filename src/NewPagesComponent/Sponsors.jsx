@@ -106,11 +106,10 @@ const SPONSOR_LAYOUT = [
         title: "RECOGNIZED SPONSORS",
         sponsors: [
           { id: 'g1', name: 'SOCIAL MADHYAM', image: getImg('social-madhyam.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'g2', name: 'TOKYO EATS\n(Theme follower)', image: '', kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'g3', name: 'MANGA STALL\n(Book & Comics)', image: '', kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'g4', name: 'UNACCO\n(Associate + Recognized)\nInstitute Partner', image: getImg('unacco.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'g5', name: 'BSNL\n(Telecom Partner)', image: getImg('bsnl.webp'), kanji: '協', websiteLink: '', mapLink: '' },
-          { id: 'g6', name: 'MAYFLOS', image: getImg('mayflos.avif'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'g2', name: 'MANGA STALL\n(Book & Comics)', image: '', kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'g3', name: 'UNACCO\n(Associate + Recognized)\nInstitute Partner', image: getImg('unacco.jpg'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'g4', name: 'BSNL\n(Telecom Partner)', image: getImg('bsnl.webp'), kanji: '協', websiteLink: '', mapLink: '' },
+          { id: 'g5', name: 'MAYFLOS', image: getImg('mayflos.avif'), kanji: '協', websiteLink: '', mapLink: '' },
         ]
       }
     ]
