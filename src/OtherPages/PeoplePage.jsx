@@ -450,9 +450,18 @@ const PeoplePage = () => {
     return (
         <div className="people-page-container">
             {/* Nav Back Button & Brand */}
-            <div className="brand-container" onClick={() => navigate("https://developer-chi-six.vercel.app/")}>
-                <img src={getImg('noFilter.webp')} alt="Brand of Sacrifice" className="brand-image" />
-            </div>
+            <a
+  href="https://developer-chi-six.vercel.app/"
+  className="brand-container"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <img
+    src={getImg('noFilter.webp')}
+    alt="Brand of Sacrifice"
+    className="brand-image"
+  />
+</a>
 
             <header className="people-header">
                 <div className="blood-container" ref={bloodContainerRef}></div>
