@@ -450,7 +450,7 @@ const PeoplePage = () => {
     return (
         <div className="people-page-container">
             {/* Nav Back Button & Brand */}
-            <div className="brand-container" onClick={() => navigate(-1)}>
+            <div className="brand-container" onClick={() => navigate("https://developer-chi-six.vercel.app/")}>
                 <img src={getImg('noFilter.webp')} alt="Brand of Sacrifice" className="brand-image" />
             </div>
 
